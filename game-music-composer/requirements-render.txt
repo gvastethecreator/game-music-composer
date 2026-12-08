@@ -1,5 +1,5 @@
 # Optional dependencies for `python scripts/neospc.py render`.
-numpy==2.5.2
+numpy==2.5.5
 soundfile==0.14.0
 pyloudnorm==0.2.0
-scipy==1.18.0
+scipy==1.18.1
