@@ -26,7 +26,7 @@ python scripts/neospc.py create-import ../my-cue/composition.json ../my-cue/engi
 
 - `project.json`: the engine project (`schema: umbra-project`, version 8). Open it in Create with *Export → Open project JSON*.
 - `composition.json` and `catalog.json`: the native score. Every engine note becomes an event; the written beat sits on a 1/48-beat grid and `performance_beat` keeps the played timing. Timbres map to the closest sampled studio instrument; track volume and send travel as `track_mix`. Songs above 32 simultaneous notes are refused with a reason.
-- `engine.mid`: the engine's own MIDI (ten named tracks, program changes, drums on channel 10).
+- `engine.mid`: the engine's own MIDI (ten named tracks and program changes). Melodic tracks use channel volume (CC7) for the mix and preserve note velocity. The export samples volume automation once per beat. Drum tracks share channel 10, so their individual levels still scale hit velocity.
 
 The same preset and seed give the same song. `--variation SEED` applies one seeded variation of rhythm and melody. `--bars` and `--form loop|journey` change the phrase.
 

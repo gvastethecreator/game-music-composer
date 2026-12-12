@@ -5,7 +5,7 @@ const E = require(path.resolve(__dirname, '../../game-music-composer/resources/s
 
 const withGame = (seed = 'GAME', preset = 'trance') => { const s = E.compose(seed, preset); s.gmc = { game: E.game.defaults() }; return E.validateProject(E.project(s)); };
 
-test('Game states survive project validation and keep every written note', () => {
+test('Game states survive project validation and keep every written note', async () => {
   const s = withGame();
   assert.deepEqual(s.gmc.game.states.map(x => x.id), ['explore', 'tension', 'combat', 'calm']);
   const calm = E.game.state(s, 'calm');
@@ -14,6 +14,16 @@ test('Game states survive project validation and keep every written note', () =>
   assert.deepEqual(calm.studio.macros, s.gmc.game.states[3].macros);
   const count = x => { let n = 0; for (let i = 0; i < E.totalBars(x) * 16; i++) n += E.scoreEvents(i, x).length; return n; };
   assert.ok(count(calm) < count(s), 'silent layers are not scheduled');
+
+  const bass = s.tracks.find(t => t.id === 'bass');
+  bass.volume = 1;
+  const full = Buffer.from(await E.midi(s).arrayBuffer());
+  bass.volume = 0.4;
+  const quiet = Buffer.from(await E.midi(s).arrayBuffer());
+  const cc = full.indexOf(Buffer.from([0xb0, 7, 100]));
+  assert.notEqual(cc, -1, 'bass has channel volume');
+  full[cc + 2] = 40;
+  assert.deepEqual(quiet, full, 'a bass fader change only alters CC7, preserving the notes and velocities');
 });
 
 test('Invalid game data is rejected with a reason', () => {

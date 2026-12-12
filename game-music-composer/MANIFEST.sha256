@@ -38,7 +38,7 @@ d95adc7062a6b30dd9a8c0f2117233ede8f2a2ec74f43a338d3454eaa136a2a7  ./references/5
 fe903a414c4e368d9c2a0ab48864640ee461766623858524f3f2e948f90c0853  ./references/55-level-matching.md
 a292f923963065ef0bcd601808ff4a3cdce0316ba0115d0276a515ac3ddcfb14  ./references/56-arrangement-choices.md
 9eb6dc578a06cde0cbed96395828279ca95a2e0723a1792b584ecebf065686c3  ./references/57-sound-backends.md
-b287c3840b3b6c8d0cee21a0020f2062c9545a386334958868c7df0018c63977  ./references/58-studio-engine.md
+ab3f64f9da32222de377118416d4cee6b72653d95e2d16fc1f0dd3a118498ac7  ./references/58-studio-engine.md
 b212b02ca94f05cedc4411e54a75605ba4017af3cfa69d0ba95205eefca8e4fd  ./references/canonical-compose-workflow.md
 384574313ad89dfc96d384081ae1522ede668a8e88a2651d19d4581b8afce11c  ./requirements-render.txt
 22c4909e1af73cb156df6d9fde74a065d7e6909c8767ad9e1e83cb0b3fd3c7fa  ./resources/ensemble-atelier/app.js
@@ -99,7 +99,7 @@ e81a79adc8971a3f677d2ae2a82d0e4bba0d78f862e1022436c730b1280a56d5  ./resources/or
 1701abd128ff8991286805c1a87b42ce32c6019aedbeb8ce525308998158b193  ./resources/original-sample-bank/vibraphone_A4.wav
 83f627758287bf1c42b525f956a41a309f6da0935f5a6056b6ce5f6490abf041  ./resources/original-sample-bank/wood_block.wav
 94861510fe5f8563b0885606e5dc22cc1fcb02fc7ae010b2e2dfd3b213ce6d38  ./resources/original-sample-bank/wood_flute_A4.wav
-7a5c9e2183a2fc0eaffac0b4357c11423f9322121970d888abb318fdd16f7866  ./resources/studio-engine/core.js
+2d270039cc981cc259bbfecd3a991b42ed19d1b5bc3824102fed05ecb55c33db  ./resources/studio-engine/core.js
 a0b6703c10ff67bea619886f8b3f3469d978f14e9bf7639a399bc42412ab2a15  ./resources/studio-engine/director-runtime.js
 e5ea9f93e4698918eb87f6634bdf7fd9d01e23c25104372e39517ba19aea9f54  ./resources/studio-engine/labels-en.js
 5227c620af046a3d4ae9900740bc8ec1cae0b0dfb2359a6d2239350684c48a67  ./resources/studio-engine/native-bridge.js
