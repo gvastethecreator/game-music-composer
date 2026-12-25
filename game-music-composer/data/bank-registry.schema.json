@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agents-matrix.local/game-music-composer/bank-registry.schema.json",
+  "$id": "https://github.com/gvastethecreator/game-music-composer/blob/main/game-music-composer/data/bank-registry.schema.json",
   "title": "Neo-SPC bank registry",
   "type": "object",
   "required": ["version", "banks"],

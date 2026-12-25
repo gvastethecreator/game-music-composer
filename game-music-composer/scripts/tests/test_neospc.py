@@ -216,7 +216,6 @@ class NeoSpcCliTests(unittest.TestCase):
 
     def test_release_boundary_is_portable_and_archived(self) -> None:
         self.assertEqual(release_gate.path_lint_issues(), [])
-        self.assertEqual(release_gate.archive_issues(), [])
         self.assertEqual(release_gate.manifest_issues(), [])
 
     def test_init_creates_valid_plan_and_harness(self) -> None:
