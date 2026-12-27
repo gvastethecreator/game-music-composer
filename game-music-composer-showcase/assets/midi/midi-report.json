@@ -8038,5 +8038,8431 @@
         "velocity_mean": 64.0
       }
     ]
+  },
+  {
+    "id": "salsa_00_clave_patio",
+    "tracks": 6,
+    "bytes": 4881,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.43
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "trumpet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 56,
+        "cc7": 90,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.14
+      }
+    ]
+  },
+  {
+    "id": "salsa_01_montuno_night",
+    "tracks": 6,
+    "bytes": 2513,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "muted_brass",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 59,
+        "cc7": 76,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.43
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.82
+      }
+    ]
+  },
+  {
+    "id": "salsa_02_campana_lift",
+    "tracks": 6,
+    "bytes": 4785,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "flute",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 73,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.43
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.14
+      }
+    ]
+  },
+  {
+    "id": "salsa_03_tumbao_walk",
+    "tracks": 6,
+    "bytes": 7052,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.53
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "trombone",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 57,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 68.88
+      }
+    ]
+  },
+  {
+    "id": "salsa_04_horn_answer",
+    "tracks": 6,
+    "bytes": 4883,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "clarinet",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 71,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.43
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.14
+      }
+    ]
+  },
+  {
+    "id": "salsa_05_quiet_clave",
+    "tracks": 6,
+    "bytes": 3793,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.64
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.56
+      }
+    ]
+  },
+  {
+    "id": "salsa_06_bright_salsa",
+    "tracks": 6,
+    "bytes": 6071,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "horn",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 60,
+        "cc7": 91,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.56
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.14
+      }
+    ]
+  },
+  {
+    "id": "salsa_07_minor_salsa",
+    "tracks": 6,
+    "bytes": 4675,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.43
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.14
+      }
+    ]
+  },
+  {
+    "id": "salsa_08_break_and_return",
+    "tracks": 6,
+    "bytes": 4891,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "muted_brass",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 59,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.43
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 69.14
+      }
+    ]
+  },
+  {
+    "id": "salsa_09_last_campana",
+    "tracks": 6,
+    "bytes": 7152,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 86,
+        "velocity_mean": 77.0
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 67.53
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 54,
+        "velocity_max": 70,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "trumpet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 56,
+        "cc7": 90,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 62,
+        "velocity_max": 84,
+        "velocity_mean": 68.88
+      }
+    ]
+  },
+  {
+    "id": "cumbia_00_two_step_street",
+    "tracks": 7,
+    "bytes": 3117,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "cumbia_01_guira_porch",
+    "tracks": 7,
+    "bytes": 1656,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "clarinet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 71,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "cumbia_02_accordion_walk",
+    "tracks": 7,
+    "bytes": 3018,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      },
+      {
+        "inst": "trumpet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 56,
+        "cc7": 90,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      }
+    ]
+  },
+  {
+    "id": "cumbia_03_coastal_cumbia",
+    "tracks": 7,
+    "bytes": 4274,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "flute",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 73,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "cumbia_04_night_cumbia",
+    "tracks": 7,
+    "bytes": 3109,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "cumbia_05_slow_cumbia",
+    "tracks": 7,
+    "bytes": 2401,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      },
+      {
+        "inst": "trombone",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 57,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      }
+    ]
+  },
+  {
+    "id": "cumbia_06_festival_cumbia",
+    "tracks": 7,
+    "bytes": 3764,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "ocarina",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 79,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "cumbia_07_bass_against",
+    "tracks": 7,
+    "bytes": 2908,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "horn",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 60,
+        "cc7": 91,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "cumbia_08_quiet_2_4",
+    "tracks": 7,
+    "bytes": 3107,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      }
+    ]
+  },
+  {
+    "id": "cumbia_09_return_step",
+    "tracks": 7,
+    "bytes": 4372,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 88,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 90,
+        "velocity_mean": 82.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_00_partido_alto",
+    "tracks": 6,
+    "bytes": 3833,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_01_soft_guitar",
+    "tracks": 6,
+    "bytes": 1976,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "flute",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 73,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_02_quiet_bossa",
+    "tracks": 6,
+    "bytes": 3736,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_03_minor_bossa",
+    "tracks": 6,
+    "bytes": 5422,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_04_window_bossa",
+    "tracks": 6,
+    "bytes": 3832,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_05_late_bossa",
+    "tracks": 6,
+    "bytes": 2937,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "clarinet",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 71,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_06_bright_bossa",
+    "tracks": 6,
+    "bytes": 4703,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "muted_brass",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 59,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_07_held_bass",
+    "tracks": 6,
+    "bytes": 3628,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      },
+      {
+        "inst": "violin1",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 40,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_08_sparse_bossa",
+    "tracks": 6,
+    "bytes": 3834,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "ocarina",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 79,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      }
+    ]
+  },
+  {
+    "id": "bossa_nova_09_loop_seam",
+    "tracks": 6,
+    "bytes": 5520,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 64,
+        "velocity_max": 72,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 44,
+        "velocity_max": 44,
+        "velocity_mean": 44.0
+      },
+      {
+        "inst": "vibes",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 82,
+        "velocity_min": 60,
+        "velocity_max": 60,
+        "velocity_mean": 60.0
+      }
+    ]
+  },
+  {
+    "id": "tango_00_habanera_bass",
+    "tracks": 7,
+    "bytes": 3060,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "violin1",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 40,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_01_bandoneon_hold",
+    "tracks": 7,
+    "bytes": 1628,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "violin1",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 40,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_02_marked_bass",
+    "tracks": 7,
+    "bytes": 2960,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_03_night_tango",
+    "tracks": 7,
+    "bytes": 4161,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_04_quiet_tango",
+    "tracks": 7,
+    "bytes": 3056,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "cello",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 42,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_05_minor_tango",
+    "tracks": 7,
+    "bytes": 2330,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "trumpet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 56,
+        "cc7": 90,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_06_bright_tango",
+    "tracks": 7,
+    "bytes": 3667,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 24,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_07_break_tango",
+    "tracks": 7,
+    "bytes": 2855,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "clarinet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 71,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_08_answer_line",
+    "tracks": 7,
+    "bytes": 3056,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "viola",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 41,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "tango_09_return_habanera",
+    "tracks": 7,
+    "bytes": 4264,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 74,
+        "velocity_max": 88,
+        "velocity_mean": 77.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 72,
+        "velocity_max": 80,
+        "velocity_mean": 76.0
+      },
+      {
+        "inst": "piano",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "violin1",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 40,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "wood",
+        "role": "wood",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 90,
+        "velocity_min": 66,
+        "velocity_max": 66,
+        "velocity_mean": 66.0
+      }
+    ]
+  },
+  {
+    "id": "funk_00_clav_pocket",
+    "tracks": 7,
+    "bytes": 5771,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "muted_guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 28,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      }
+    ]
+  },
+  {
+    "id": "funk_01_slap_walk",
+    "tracks": 7,
+    "bytes": 2964,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "trumpet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 56,
+        "cc7": 90,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      }
+    ]
+  },
+  {
+    "id": "funk_02_sixteenth_guitar",
+    "tracks": 7,
+    "bytes": 5674,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      }
+    ]
+  },
+  {
+    "id": "funk_03_quiet_funk",
+    "tracks": 7,
+    "bytes": 8420,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "muted_guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 28,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      }
+    ]
+  },
+  {
+    "id": "funk_04_horn_stab_funk",
+    "tracks": 7,
+    "bytes": 5770,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "trombone",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 57,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      }
+    ]
+  },
+  {
+    "id": "funk_05_break_funk",
+    "tracks": 7,
+    "bytes": 4516,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      }
+    ]
+  },
+  {
+    "id": "funk_06_minor_funk",
+    "tracks": 7,
+    "bytes": 7223,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "muted_guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 28,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "organ",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 19,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      }
+    ]
+  },
+  {
+    "id": "funk_07_bright_funk",
+    "tracks": 7,
+    "bytes": 5559,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "horn",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 60,
+        "cc7": 91,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      }
+    ]
+  },
+  {
+    "id": "funk_08_ghost_snare",
+    "tracks": 7,
+    "bytes": 5764,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "comp",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      }
+    ]
+  },
+  {
+    "id": "funk_09_return_pocket",
+    "tracks": 7,
+    "bytes": 8517,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 68,
+        "velocity_max": 68,
+        "velocity_mean": 68.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 40,
+        "velocity_max": 58,
+        "velocity_mean": 44.5
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 88,
+        "velocity_mean": 79.0
+      },
+      {
+        "inst": "slap_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 36,
+        "cc7": 96,
+        "velocity_min": 78,
+        "velocity_max": 92,
+        "velocity_mean": 80.8
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 86,
+        "velocity_max": 90,
+        "velocity_mean": 88.0
+      }
+    ]
+  },
+  {
+    "id": "house_00_four_on_floor",
+    "tracks": 7,
+    "bytes": 3298,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_01_offbeat_hats",
+    "tracks": 7,
+    "bytes": 1752,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "pulse50",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_02_ostinato_bass",
+    "tracks": 7,
+    "bytes": 3199,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "pulse25",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_03_warm_house",
+    "tracks": 7,
+    "bytes": 4566,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_04_night_house",
+    "tracks": 7,
+    "bytes": 3291,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      }
+    ]
+  },
+  {
+    "id": "house_05_break_house",
+    "tracks": 7,
+    "bytes": 2562,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_06_minor_house",
+    "tracks": 7,
+    "bytes": 4007,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_07_bright_house",
+    "tracks": 7,
+    "bytes": 3088,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "organ",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 19,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "house_08_filter_return",
+    "tracks": 7,
+    "bytes": 3296,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "pulse50",
+        "role": "support",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 71,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      }
+    ]
+  },
+  {
+    "id": "house_09_last_kick",
+    "tracks": 7,
+    "bytes": 4661,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 70,
+        "velocity_max": 70,
+        "velocity_mean": 70.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 88,
+        "velocity_max": 96,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "open_hat",
+        "role": "open_hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 62,
+        "velocity_max": 62,
+        "velocity_mean": 62.0
+      },
+      {
+        "inst": "pulse50",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 90,
+        "velocity_max": 90,
+        "velocity_mean": 90.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 52,
+        "velocity_max": 52,
+        "velocity_mean": 52.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_00_fast_break",
+    "tracks": 7,
+    "bytes": 3665,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_01_sub_hold",
+    "tracks": 7,
+    "bytes": 1912,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "pulse25",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_02_double_snare",
+    "tracks": 7,
+    "bytes": 3568,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "pulse50",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_03_night_dnb",
+    "tracks": 7,
+    "bytes": 5185,
+    "lanes": [
+      {
+        "inst": "dist_guitar_l",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 30,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_04_chase_dnb",
+    "tracks": 7,
+    "bytes": 3658,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_05_quiet_dnb",
+    "tracks": 7,
+    "bytes": 2887,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      }
+    ]
+  },
+  {
+    "id": "dnb_06_minor_dnb",
+    "tracks": 7,
+    "bytes": 4542,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "pulse25",
+        "role": "support",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 72,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      }
+    ]
+  },
+  {
+    "id": "dnb_07_bright_dnb",
+    "tracks": 7,
+    "bytes": 3455,
+    "lanes": [
+      {
+        "inst": "clav",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 7,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_08_break_drop",
+    "tracks": 7,
+    "bytes": 3669,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "prepared_piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 2,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "sub",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 38,
+        "cc7": 98,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "dnb_09_return_break",
+    "tracks": 7,
+    "bytes": 5289,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 38,
+        "velocity_max": 56,
+        "velocity_mean": 47.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 93,
+        "velocity_mean": 80.25
+      },
+      {
+        "inst": "pulse50",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 90,
+        "velocity_max": 92,
+        "velocity_mean": 91.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_00_gated_box",
+    "tracks": 7,
+    "bytes": 3753,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_01_octave_bass",
+    "tracks": 7,
+    "bytes": 1966,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "pulse50",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_02_pulse_lead",
+    "tracks": 7,
+    "bytes": 3655,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "pulse25",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_03_night_rail",
+    "tracks": 7,
+    "bytes": 5311,
+    "lanes": [
+      {
+        "inst": "bell",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 14,
+        "cc7": 93,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.15
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_04_neon_pad",
+    "tracks": 7,
+    "bytes": 3747,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "organ",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 19,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_05_quiet_wave",
+    "tracks": 7,
+    "bytes": 2931,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      }
+    ]
+  },
+  {
+    "id": "synthwave_06_minor_wave",
+    "tracks": 7,
+    "bytes": 4620,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_07_bright_wave",
+    "tracks": 7,
+    "bytes": 3546,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      }
+    ]
+  },
+  {
+    "id": "synthwave_08_break_gate",
+    "tracks": 7,
+    "bytes": 3752,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "pulse50",
+        "role": "support",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 71,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      }
+    ]
+  },
+  {
+    "id": "synthwave_09_return_pulse",
+    "tracks": 7,
+    "bytes": 5419,
+    "lanes": [
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 48,
+        "velocity_max": 48,
+        "velocity_mean": 48.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "pulse25",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 80,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 84,
+        "velocity_max": 88,
+        "velocity_mean": 86.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 88,
+        "cc7": 78,
+        "velocity_min": 50,
+        "velocity_max": 50,
+        "velocity_mean": 50.0
+      },
+      {
+        "inst": "triangle_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 80,
+        "velocity_max": 88,
+        "velocity_mean": 84.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_00_dust_piano",
+    "tracks": 7,
+    "bytes": 3635,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 39.14
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 87,
+        "velocity_mean": 69.77
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      },
+      {
+        "inst": "vibes",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_01_swung_hats",
+    "tracks": 7,
+    "bytes": 1839,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "piano",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 75,
+        "velocity_mean": 63.19
+      }
+    ]
+  },
+  {
+    "id": "lofi_02_broken_hop",
+    "tracks": 7,
+    "bytes": 3403,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "piano",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 0,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 87,
+        "velocity_mean": 69.96
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_03_quiet_lofi",
+    "tracks": 7,
+    "bytes": 4865,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 89,
+        "velocity_mean": 71.15
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      },
+      {
+        "inst": "vibes",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_04_tape_keys",
+    "tracks": 7,
+    "bytes": 3641,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 39.14
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "muted_guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 28,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 87,
+        "velocity_mean": 69.77
+      },
+      {
+        "inst": "piano",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_05_minor_lofi",
+    "tracks": 7,
+    "bytes": 2714,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "bell",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 14,
+        "cc7": 93,
+        "velocity_min": 58,
+        "velocity_max": 93,
+        "velocity_mean": 71.72
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "piano",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_06_bright_lofi",
+    "tracks": 7,
+    "bytes": 4226,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "flute",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 73,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 93,
+        "velocity_mean": 70.91
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      },
+      {
+        "inst": "vibes",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_07_skip_hat",
+    "tracks": 7,
+    "bytes": 3323,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "organ",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 19,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 87,
+        "velocity_mean": 71.0
+      },
+      {
+        "inst": "piano",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_08_warm_bass",
+    "tracks": 7,
+    "bytes": 3637,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "clarinet",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 71,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 87,
+        "velocity_mean": 69.77
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 39.14
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      },
+      {
+        "inst": "vibes",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      }
+    ]
+  },
+  {
+    "id": "lofi_09_loop_dust",
+    "tracks": 7,
+    "bytes": 4953,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 78,
+        "velocity_max": 78,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "guitar",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 58,
+        "velocity_mean": 58.0
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 34,
+        "velocity_max": 46,
+        "velocity_mean": 40.0
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 70,
+        "velocity_max": 86,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "piano",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 0,
+        "cc7": 101,
+        "velocity_min": 58,
+        "velocity_max": 89,
+        "velocity_mean": 70.66
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 42,
+        "velocity_max": 80,
+        "velocity_mean": 61.0
+      }
+    ]
+  },
+  {
+    "id": "metal_00_palm_mute",
+    "tracks": 7,
+    "bytes": 4731,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.03
+      },
+      {
+        "inst": "dist_guitar_r",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 30,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_01_unison_bass",
+    "tracks": 7,
+    "bytes": 2681,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 82,
+        "velocity_mean": 70.19
+      },
+      {
+        "inst": "dist_guitar_r",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.06
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 90,
+        "velocity_mean": 78.33
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_02_double_kick",
+    "tracks": 7,
+    "bytes": 4634,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.03
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "synth_lead",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 81,
+        "cc7": 92,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.96
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_03_odd_meter_riff",
+    "tracks": 7,
+    "bytes": 4606,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "brass",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 61,
+        "cc7": 93,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.04
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 90,
+        "velocity_mean": 78.33
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_04_backbeat_metal",
+    "tracks": 7,
+    "bytes": 4727,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.03
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_05_quiet_metal",
+    "tracks": 7,
+    "bytes": 4068,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.04
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 90,
+        "velocity_mean": 78.33
+      },
+      {
+        "inst": "pulse25",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 80,
+        "cc7": 95,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 78.72
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_06_minor_metal",
+    "tracks": 7,
+    "bytes": 5881,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.02
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 84,
+        "velocity_max": 92,
+        "velocity_mean": 88.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      },
+      {
+        "inst": "trombone",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 57,
+        "cc7": 94,
+        "velocity_min": 65,
+        "velocity_max": 100,
+        "velocity_mean": 77.91
+      }
+    ]
+  },
+  {
+    "id": "metal_07_bright_metal",
+    "tracks": 7,
+    "bytes": 4954,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_l",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.03
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 90,
+        "velocity_mean": 78.33
+      },
+      {
+        "inst": "organ",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 19,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 78.0
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_08_break_riff",
+    "tracks": 7,
+    "bytes": 4800,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "dist_guitar_r",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 94,
+        "velocity_mean": 76.77
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 90,
+        "velocity_mean": 78.33
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "synth_pad",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 88,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.04
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "metal_09_last_mute",
+    "tracks": 7,
+    "bytes": 7597,
+    "lanes": [
+      {
+        "inst": "dist_guitar_l",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 30,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.66
+      },
+      {
+        "inst": "dist_guitar_r",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 30,
+        "cc7": 82,
+        "velocity_min": 70,
+        "velocity_max": 82,
+        "velocity_mean": 76.02
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 76,
+        "velocity_max": 90,
+        "velocity_mean": 78.33
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 92,
+        "velocity_max": 92,
+        "velocity_mean": 92.0
+      },
+      {
+        "inst": "synth_bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 33,
+        "cc7": 96,
+        "velocity_min": 94,
+        "velocity_max": 94,
+        "velocity_mean": 94.0
+      },
+      {
+        "inst": "tom",
+        "role": "tom",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 107,
+        "velocity_min": 80,
+        "velocity_max": 80,
+        "velocity_mean": 80.0
+      }
+    ]
+  },
+  {
+    "id": "ridge_survey",
+    "tracks": 6,
+    "bytes": 3177,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 62,
+        "velocity_max": 64,
+        "velocity_mean": 63.0
+      },
+      {
+        "inst": "guitar",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 60,
+        "velocity_mean": 59.54
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "ocarina",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 79,
+        "cc7": 101,
+        "velocity_min": 64,
+        "velocity_max": 96,
+        "velocity_mean": 76.9
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      }
+    ]
+  },
+  {
+    "id": "switchback_market",
+    "tracks": 7,
+    "bytes": 3409,
+    "lanes": [
+      {
+        "inst": "accordion",
+        "role": "lead",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 21,
+        "cc7": 101,
+        "velocity_min": 64,
+        "velocity_max": 96,
+        "velocity_mean": 77.63
+      },
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 71,
+        "velocity_max": 80,
+        "velocity_mean": 75.12
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 66,
+        "velocity_mean": 65.31
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.11
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.09
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.59
+      }
+    ]
+  },
+  {
+    "id": "ferry_whistle",
+    "tracks": 7,
+    "bytes": 4719,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 71,
+        "velocity_max": 80,
+        "velocity_mean": 75.12
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 87,
+        "velocity_max": 89,
+        "velocity_mean": 88.5
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      },
+      {
+        "inst": "trombone",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 57,
+        "cc7": 75,
+        "velocity_min": 66,
+        "velocity_max": 68,
+        "velocity_mean": 67.67
+      },
+      {
+        "inst": "trumpet",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 56,
+        "cc7": 90,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.12
+      }
+    ]
+  },
+  {
+    "id": "cairn_notes",
+    "tracks": 7,
+    "bytes": 3582,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 77,
+        "velocity_max": 80,
+        "velocity_mean": 78.75
+      },
+      {
+        "inst": "bell",
+        "role": "arp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 14,
+        "cc7": 72,
+        "velocity_min": 63,
+        "velocity_max": 74,
+        "velocity_mean": 66.01
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.09
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      },
+      {
+        "inst": "vibes",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 11,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.39
+      }
+    ]
+  },
+  {
+    "id": "pack_mule_swing",
+    "tracks": 7,
+    "bytes": 4180,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 83,
+        "velocity_mean": 79.56
+      },
+      {
+        "inst": "guitar",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 101,
+        "velocity_min": 64,
+        "velocity_max": 96,
+        "velocity_mean": 76.9
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.09
+      },
+      {
+        "inst": "reed",
+        "role": "comp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 68,
+        "velocity_mean": 67.48
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      }
+    ]
+  },
+  {
+    "id": "chapel_of_maps",
+    "tracks": 6,
+    "bytes": 3063,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 77,
+        "velocity_max": 80,
+        "velocity_mean": 78.75
+      },
+      {
+        "inst": "choir_a",
+        "role": "support",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 52,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 60,
+        "velocity_mean": 59.54
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "horn",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 60,
+        "cc7": 91,
+        "velocity_min": 64,
+        "velocity_max": 96,
+        "velocity_mean": 77.63
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      }
+    ]
+  },
+  {
+    "id": "radio_ridge",
+    "tracks": 7,
+    "bytes": 3727,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 82,
+        "velocity_max": 86,
+        "velocity_mean": 84.5
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.17
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.11
+      },
+      {
+        "inst": "organ",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 19,
+        "cc7": 82,
+        "velocity_min": 66,
+        "velocity_max": 68,
+        "velocity_mean": 67.48
+      },
+      {
+        "inst": "reed",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 65,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 77.12
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 79,
+        "velocity_max": 80,
+        "velocity_mean": 79.67
+      }
+    ]
+  },
+  {
+    "id": "compass_invention",
+    "tracks": 7,
+    "bytes": 3739,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 71,
+        "velocity_max": 80,
+        "velocity_mean": 75.12
+      },
+      {
+        "inst": "harpsichord",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 6,
+        "cc7": 101,
+        "velocity_min": 65,
+        "velocity_max": 96,
+        "velocity_mean": 78.39
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.09
+      },
+      {
+        "inst": "pizz",
+        "role": "arp",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 45,
+        "cc7": 80,
+        "velocity_min": 63,
+        "velocity_max": 74,
+        "velocity_mean": 66.01
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      }
+    ]
+  },
+  {
+    "id": "trail_walking",
+    "tracks": 7,
+    "bytes": 3957,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 76,
+        "velocity_max": 83,
+        "velocity_mean": 79.56
+      },
+      {
+        "inst": "cello",
+        "role": "lead",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 42,
+        "cc7": 101,
+        "velocity_min": 64,
+        "velocity_max": 96,
+        "velocity_mean": 76.9
+      },
+      {
+        "inst": "hat",
+        "role": "hat",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 88,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.16
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.09
+      },
+      {
+        "inst": "snare",
+        "role": "snare",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 116,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.32
+      },
+      {
+        "inst": "viola",
+        "role": "support",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 41,
+        "cc7": 78,
+        "velocity_min": 58,
+        "velocity_max": 60,
+        "velocity_mean": 59.54
+      }
+    ]
+  },
+  {
+    "id": "home_jig",
+    "tracks": 7,
+    "bytes": 3281,
+    "lanes": [
+      {
+        "inst": "bass",
+        "role": "bass",
+        "port": 0,
+        "channel": 0,
+        "bank": 0,
+        "program": 33,
+        "cc7": 99,
+        "velocity_min": 71,
+        "velocity_max": 80,
+        "velocity_mean": 75.12
+      },
+      {
+        "inst": "guitar",
+        "role": "comp",
+        "port": 0,
+        "channel": 1,
+        "bank": 0,
+        "program": 24,
+        "cc7": 82,
+        "velocity_min": 64,
+        "velocity_max": 66,
+        "velocity_mean": 65.54
+      },
+      {
+        "inst": "kick",
+        "role": "kick",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 118,
+        "velocity_min": 74,
+        "velocity_max": 76,
+        "velocity_mean": 75.09
+      },
+      {
+        "inst": "piccolo",
+        "role": "lead",
+        "port": 0,
+        "channel": 2,
+        "bank": 0,
+        "program": 72,
+        "cc7": 101,
+        "velocity_min": 64,
+        "velocity_max": 96,
+        "velocity_mean": 77.63
+      },
+      {
+        "inst": "rim",
+        "role": "rim",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 92,
+        "velocity_min": 68,
+        "velocity_max": 80,
+        "velocity_mean": 77.64
+      },
+      {
+        "inst": "shaker",
+        "role": "shaker",
+        "port": 0,
+        "channel": 9,
+        "bank": 0,
+        "program": null,
+        "cc7": 82,
+        "velocity_min": 49,
+        "velocity_max": 66,
+        "velocity_mean": 57.11
+      }
+    ]
   }
 ]

@@ -2,7 +2,7 @@
 
 A static, local-friendly showcase for the Game Music Composer skill.
 
-The catalog contains 240 instrumental cues across 24 categories: 100 Phrase Studio scene scores and 14 groove packs of ten. Each new collection has authored subjects, answers, harmony and genre-specific bass and percussion. Timber, Prism and Voltage add new synthesis models alongside Chamber, Velvet and Circuit. Live playback and native masters resolve the same multisample regions; mastering effects differ. Symbolic review is diagnostic. Human artistic approval remains pending.
+The catalog contains 240 instrumental cues across 24 categories: 100 Phrase Studio scene scores and 14 groove packs of ten. Each new collection has authored subjects, answers, harmony and genre-specific bass and percussion. Timber, Prism and Voltage add new synthesis models alongside Chamber, Velvet and Circuit. Live playback and native masters resolve the same multisample regions; mastering effects differ. Symbolic review is diagnostic.
 
 The first screen starts with sound. From there you can:
 
@@ -41,21 +41,18 @@ JSON exports keep native score fields and sample routing. Tempo and pitch slider
 
 ## Update the portable distribution
 
-The genre expansion preserves the base hundred cues and adds forty scores with 80 audio files and 40 MIDI files. Its current source is `data/genre-expansion-contracts.json`; the installed skill explains native project creation in `references/52-genre-expansion.md`.
+The catalog is `6.3.0-production-banks`. Each of its 240 IDs has one Type-1 MIDI file under `assets/midi/` and a stereo 32 kHz MP3 and Ogg Vorbis pair under `assets/audio/`. Match files by ID. Ten retired IDs still have exports on disk.
 
-`tools/extend_catalog.py` has prepare, verify and publish phases. It accepts a complete palette build produced by `tools/add_genre_patches.py GENRE_BANKS --base BASE_PALETTES`. Prepare snapshots the original catalog, archives and export hashes, and refuses existing cue IDs. It is an append operation for the base hundred-cue distribution, not an overwrite command for the expanded library.
+The MIDI download contains the 240 catalog files. The source download includes the current scores in `catalog.json`, the symbolic reviews and the mix report. Earlier generation inputs and verification records describe the releases that produced them. Some older masters and MIDI files predate the current scores.
+
+For missing exports, copy the full scores from `data/cues/` into the `styles` array of a separate render catalog. Use an empty output directory and a complete native bank directory with all six production palettes, their sample files, `factory-bank-manifest.json` and `data/studio-palettes.js`. The native scripts also need the original sample bank, level data, instrument calibration and FFmpeg.
 
 ```bash
-python tools/extend_catalog.py prepare OUTPUT --banks GENRE_BANKS
-python game-music-composer/scripts/neospc.py audit-bank OUTPUT/render-catalog.json --manifest GENRE_BANKS/factory-bank-manifest.json --output OUTPUT/bank-audit.json
 python game-music-composer/scripts/export_midis_v4.py OUTPUT/render-catalog.json OUTPUT/midi
-python game-music-composer/scripts/render_mix_v4.py OUTPUT/render-catalog.json game-music-composer/resources/original-sample-bank game-music-composer/data/instrument-calibration.json OUTPUT/audio --factory-dir GENRE_BANKS --workers 3
-python tools/extend_catalog.py verify OUTPUT --banks GENRE_BANKS
-python tools/extend_catalog.py publish OUTPUT --banks GENRE_BANKS
-python game-music-composer-showcase/scripts/split_catalog.py
+python game-music-composer/scripts/render_mix_v4.py OUTPUT/render-catalog.json game-music-composer/resources/original-sample-bank game-music-composer/data/instrument-calibration.json OUTPUT/audio --factory-dir BANKS --backend multisample --workers 1
 ```
 
-Verification requires all 120 new exports and unchanged hashes for the previous 300. The MIDI pack contains 140 files. The source pack contains all 140 contracts and scores, with prior release evidence under `history/`. Existing download paths retain their names; the catalog declares `6.1.0-four-genres`. The former `regenerate_catalog.py` tool targets the original hundred-cue replacement and is not the expanded catalog publisher.
+Check the decoded files against the scores before copying new exports. Append their rows to `assets/audio/mix-report.json` and `assets/midi/midi-report.json`, refresh the two catalog downloads and regenerate `MANIFEST.sha256`. Keep existing recordings intact. The older `tools/extend_catalog.py` workflow targets the original four-genre expansion.
 
 From the repository root, after changing shared Atelier modules:
 
@@ -75,7 +72,7 @@ node --check app.js
 
 From the repository root, `node --test tests/ensemble-atelier/studio.test.cjs` checks the native bridge and shared assets. `python tests/ensemble-atelier/studio_tests.py` exercises the integrated browser flow with Playwright and Chrome (`CHROMIUM_EXECUTABLE` can select its executable).
 
-The static audit checks markup links, JavaScript element hooks, all 140 lazy cue files, 420 cue media files, the eight-bank contract, local import guards, bank previews, downloads and key access styles.
+The static audit checks markup links, JavaScript element hooks, all 240 lazy cue files, 720 cue media files, live bank controls, local import guards, bank previews, downloads and key access styles.
 
 ## Skill and bank
 
@@ -87,7 +84,7 @@ The static audit checks markup links, JavaScript element hooks, all 140 lazy cue
 
 The shared SVG instruments follow a generated vector-style reference in `docs/design/instrument-vector-reference.png` at the repository root. The 13 families have separate note-driven mechanisms, a shared focus state and reduced motion. The piano roll uses screen-sized drawing coordinates and pixel-ratio-aware backing resolution so note labels remain readable.
 
-Each of the original three production palettes contains 54 patches and 648 regions. Timber, Prism and Voltage each add 54 patches and 2,130 regions, with three intensity layers, two alternate attacks and at most six semitones between roots. Chamber draws on 103 pinned CC0 recordings for its acoustic subset; other patches are synthesized. Velvet uses tine/reed excitation and tape motion. Circuit uses dual oscillators and closing spectral envelopes. Compact and Chip remain separate previews. The expansion adds forty scores, eighty masters and forty MIDI exports while retaining the previous hundred. The WAV export uses the selected live palette.
+Each of the original three production palettes contains 54 patches and 648 regions. Timber, Prism and Voltage each add 54 patches and 2,130 regions, with three intensity layers, two alternate attacks and at most six semitones between roots. Chamber draws on 103 pinned CC0 recordings for its acoustic subset; other patches are synthesized. Velvet uses tine/reed excitation and tape motion. Circuit uses dual oscillators and closing spectral envelopes. Compact and Chip remain separate previews. The WAV export uses the selected live palette.
 
 The genre bank builder adds synthesized requinto, muted rhythm guitar, bongo and guira to all three production palettes. Its receipt lists source hashes and each new embedded file. The `neo32` profile is a representative preview, not another complete multisample bank.
 
@@ -95,7 +92,7 @@ The genre bank builder adds synthesized requinto, muted rhythm guitar, bongo and
 
 The studio places the piano roll beside the cue library. Playback settings open from the transport. Instruments, mixer levels and score notes share the keyboard-accessible lower dock. Instrument note pads can be shown with **Note pads**.
 
-The original hundred use `phrase-blueprints-1`; the four additions use `genre-expansion-1`. Review results shown in the app are symbolic checks. Listening approval remains pending.
+Review results shown in the app are symbolic checks. The new masters were approved for publication after a listening sample.
 
 ### Carbon workspace
 
@@ -108,7 +105,7 @@ The Chamber subset currently covers 15 of the 54 patch definitions with recorded
 
 Timber models plucks, struck partials and acoustic bodies; Prism uses nested FM; Voltage uses band-limited oscillators and oversampled drive. All three are original synthesis. Their lossless FLAC chunks load on demand. The patch inspector follows the selected palette. High-rate Chamber previews are unavailable for other palettes, so an audition cannot silently use the wrong source.
 
-The 140 written scores and existing catalog masters are unchanged. Choose a new live palette to hear it, or export WAV with that palette. Native rendering accepts --factory-dir through neospc.py. The canonical skill reference 53-resonant-soundbanks.md documents the build and individual-patch CLI.
+Switching palettes affects live playback and WAV export. The 240 catalog masters stay fixed. Native rendering accepts --factory-dir through neospc.py. The canonical skill reference 53-resonant-soundbanks.md documents the build and individual-patch CLI.
 
 ## Console soundpacks
 

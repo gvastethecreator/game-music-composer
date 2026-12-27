@@ -30,4 +30,4 @@ Mega Drive and SNES add two emulator-derived sample previews, for ten live menu 
 
 ## Playback level calibration
 
-All 8,604 source samples now use a shared K-weighted root calibration, preserving velocity layers and alternate attacks. Studio live playback, patch audition and WAV export use the same gains as native multisample renders. The browser loads data/soundbank-levels.js; the skill carries data/soundbank-levels.json. Regenerate with tools/calibrate_studio_levels.py after sample changes. Mixer labels report relative dB. Source recordings, raw console WAVs, VGM/SPC programs and the 140 existing mastered recordings are preserved.
+All 8,604 source samples now use a shared K-weighted root calibration, preserving velocity layers and alternate attacks. Studio live playback, patch audition and WAV export use the same gains as native multisample renders. The browser loads data/soundbank-levels.js; the skill carries data/soundbank-levels.json. Regenerate with tools/calibrate_studio_levels.py after sample changes. Mixer labels report relative dB. Source recordings, raw console WAVs, VGM/SPC programs and existing mastered recordings are preserved.
