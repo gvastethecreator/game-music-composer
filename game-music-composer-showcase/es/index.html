@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (() => {
+      const key = 'game-music-composer.language';
+      const robot = /bot|spider|crawl|slurp|bingpreview|facebookexternalhit|lighthouse|preview|scraper/i.test(navigator.userAgent);
+      if (location.protocol !== 'file:' && !robot && document.documentElement.lang === 'en') {
+        try {
+          const saved = localStorage.getItem(key);
+          const preferred = navigator.languages.find(tag => /^(en|es)(-|$)/i.test(tag));
+          if ((saved ?? preferred?.slice(0, 2).toLowerCase()) === 'es') {
+            location.replace('./es/' + location.search + location.hash);
+          }
+        } catch { /* Keep both links usable without storage. */ }
+      }
+      document.addEventListener('click', event => {
+        const link = event.target.closest('.site-language a');
+        if (!link) return;
+        link.search = location.search;
+        link.hash = location.hash;
+        try { localStorage.setItem(key, link.hreflang); } catch { /* Follow the link. */ }
+      });
+    })();
+  </script>
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Music Composer — Escuchá, explorá y componé música para juegos</title>
+  <meta name="description" content="Escuchá música para juegos, explorá las notas, compará bancos de sonidos y exportá una receta de composición o un archivo MIDI.">
+  <link rel="canonical" href="https://gvastethecreator.github.io/game-music-composer/es/">
+  <link rel="alternate" hreflang="en" href="https://gvastethecreator.github.io/game-music-composer/">
+  <link rel="alternate" hreflang="es" href="https://gvastethecreator.github.io/game-music-composer/es/">
+  <link rel="alternate" hreflang="x-default" href="https://gvastethecreator.github.io/game-music-composer/">
+  <meta property="og:title" content="Game Music Composer — Escuchá, explorá y componé música para juegos">
+  <meta property="og:description" content="Escuchá música para juegos, explorá las notas, compará bancos de sonidos y exportá una receta de composición o un archivo MIDI.">
+  <meta property="og:image" content="https://gvastethecreator.github.io/game-music-composer/og.jpg">
+  <meta property="og:image:alt" content="Game Music Composer con nueve teclas para probar sonidos de C2 a C6.">
+  <meta property="og:url" content="https://gvastethecreator.github.io/game-music-composer/es/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Game Music Composer">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Game Music Composer — Escuchá, explorá y componé música para juegos">
+  <meta name="twitter:description" content="Escuchá música para juegos, explorá las notas, compará bancos de sonidos y exportá una receta de composición o un archivo MIDI.">
+  <meta name="twitter:image" content="https://gvastethecreator.github.io/game-music-composer/og.jpg">
+  <meta name="twitter:image:alt" content="Game Music Composer con nueve teclas para probar sonidos de C2 a C6.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="es/manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="create.css">
+<style>
+    .site-language { display: inline-flex; align-items: center; flex: none; gap: 0; color: inherit; font: 500 11px/1 system-ui, sans-serif; letter-spacing: .04em; }
+    .site-language a[hreflang] { display: grid; place-items: center; min-width: 30px; min-height: 36px; padding: 0; color: inherit; font: inherit; opacity: .68; text-decoration: none; }
+    .site-language a[aria-current], .site-language a:hover, .site-language a:focus-visible { opacity: 1; }
+    .site-language a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+    .brand-stack { min-width: 0; gap: 8px; }
+    .top-rack .site-language { color: var(--text, #ddd); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="./es/#studioMain">Ir al estudio</a>
+  <div class="app-shell">
+    <header class="top-rack hardware-panel">
+      <div class="brand-stack">
+        <div class="brand-badge"><span>G</span><b>MC</b></div>
+        <h1>Game Music Composer</h1><span role="navigation" class="site-language" aria-label="Idioma"><a href="./" lang="en" hreflang="en">EN</a><a href="./es/" lang="es" hreflang="es" aria-current="page">ES</a></span>
+      </div>
+      <nav class="app-tabs" id="appTabs" aria-label="Vistas del estudio" role="tablist">
+        <button id="tab-create" type="button" role="tab" aria-selected="false" aria-controls="view-create" data-view="create">Crear</button>
+        <button id="tab-workstation" class="active" type="button" role="tab" aria-selected="true" aria-controls="view-workstation" data-view="workstation">Estudio</button>
+        <button id="tab-recipe" type="button" role="tab" aria-selected="false" aria-controls="view-recipe" data-view="recipe">Componer</button>
+        <button id="tab-soundbank" type="button" role="tab" aria-selected="false" aria-controls="view-soundbank" data-view="soundbank">Sonidos</button>
+        <button id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="view-review" data-view="review">Revisión</button>
+      </nav>
+      <details class="file-menu">
+        <summary>Archivos</summary>
+        <div class="file-menu-content">
+          <a href="downloads/game-music-composer.zip" download>Skill de composición</a>
+          <a href="downloads/neospc100-midis-v4.zip" download>140 archivos MIDI de tipo 1</a>
+          <a id="audioDownloadLink" href="assets/audio/fernway_crossing.mp3" download>MP3 de la pieza actual</a>
+          <a href="downloads/neospc100-source-v4.zip" download>Catálogo, revisión y código</a>
+          <a href="FACTORY-BANK-INTEGRATION.md">Notas de Factory Bank</a>
+        </div>
+      </details>
+      <i class="screw screw-a"></i><i class="screw screw-b"></i><i class="screw screw-c"></i><i class="screw screw-d"></i>
+    </header>
+
+    <main id="studioMain" tabindex="-1">
+
+    <section id="view-create" class="app-view" role="tabpanel" aria-labelledby="tab-create" hidden>
+      <section class="create-rack hardware-panel" data-mode="essential">
+        <header class="create-head">
+          <div class="create-title">
+            <span class="overline">Crear · motor de síntesis</span>
+            <h2 id="createTitle">Tema nuevo</h2>
+            <p id="createSubtitle"></p>
+          </div>
+          <div class="create-meta" id="createMeta" aria-label="Ajustes del tema"></div>
+        </header>
+        <div class="create-transport inset-panel" role="toolbar" aria-label="Reproducción en Crear">
+          <button id="createPlay" class="metal-button amber create-play" type="button" aria-pressed="false">Reproducir</button>
+          <button id="createStop" class="metal-button" type="button">Parar</button>
+          <label class="create-field"><span>Estilo</span><select id="createPreset"></select></label>
+          <div class="create-actions" role="group" aria-label="Generar">
+            <button id="createNewSong" class="metal-button" type="button" title="Otro tema con estilo, tonalidad y tempo distintos">Tema nuevo</button>
+            <button id="createVariation" class="metal-button" type="button" title="Variá el ritmo y la melodía de las pistas desbloqueadas">Variación</button>
+            <button id="createChaos" class="metal-button" type="button" title="Una transformación profunda a partir de una semilla">Caos</button>
+            <select id="createChaosMode" class="create-mini-select" aria-label="Modo de caos"><option value="mutate">Mutar</option><option value="reinvent" selected>Reinventar</option><option value="fracture">Fragmentar</option></select>
+          </div>
+          <div class="create-actions" role="group" aria-label="Historial">
+            <button id="createUndo" class="compact-button" type="button" disabled>Deshacer</button>
+            <button id="createRedo" class="compact-button" type="button" disabled>Rehacer</button>
+          </div>
+          <label class="create-inline"><span>BPM</span><input id="createBpm" type="number" min="45" max="190" step="1"></label>
+          <label class="create-inline create-range"><span>Vol</span><input id="createVolume" type="range" min="0" max="100" step="1"></label>
+          <label class="create-field"><span>Acabado</span><select id="createFinish"></select></label>
+          <div class="create-mode" role="group" aria-label="Vista">
+            <button id="createEssential" class="compact-button active" type="button" aria-pressed="true">Básica</button>
+            <button id="createStudio" class="compact-button" type="button" aria-pressed="false">Estudio</button>
+          </div>
+          <details class="create-export">
+            <summary class="metal-button">Exportar</summary>
+            <div class="create-export-menu">
+              <button id="createExportWav" type="button">Audio WAV</button>
+              <button id="createExportMidi" type="button">Archivo MIDI</button>
+              <button id="createExportProject" type="button">Proyecto JSON</button>
+              <button id="createExportStems" type="button">Pistas separadas (ZIP)</button>
+              <button id="createOpenStudio" type="button">Abrir en Estudio (bancos de muestras)</button>
+              <label class="create-import">Abrir proyecto JSON<input id="createImport" type="file" accept="application/json,.json"></label>
+            </div>
+          </details>
+          <div class="create-readout"><span>POS</span><strong id="createPosition">01 · 1</strong><span id="createTime">00:00 / 00:00</span></div>
+        </div>
+        <div class="create-bank" id="createBank" aria-label="Banco de ideas"></div>
+        <div class="create-grid">
+          <aside class="create-tracks inset-panel" aria-label="Pistas">
+            <div class="create-panel-head"><span class="module-label">Pistas</span><span id="createTrackCount" class="create-count"></span></div>
+            <div id="createTracks"></div>
+          </aside>
+          <section class="create-center" aria-label="Tema">
+            <div class="create-harmony inset-panel">
+              <div class="create-panel-head"><span class="module-label">Armonía</span>
+                <div class="create-harmony-controls">
+                  <label class="create-field"><span>Tono</span><select id="createRoot"></select></label>
+                  <label class="create-field"><span>Escala</span><select id="createScale"></select></label>
+                  <label class="create-field create-wide"><span>Progresión</span><select id="createProgression"></select></label>
+                  <button id="createRework" class="compact-button" type="button" title="Elegí otra progresión de la biblioteca">Otros acordes</button>
+                </div>
+              </div>
+              <div id="createChords" class="create-chords"></div>
+            </div>
+            <div class="create-roll inset-panel">
+              <canvas id="createRoll" aria-label="Notas de todas las pistas de la frase"></canvas>
+              <canvas id="createRollHead" class="create-roll-head" aria-hidden="true"></canvas>
+            </div>
+            <div class="create-shape inset-panel create-studio-only" id="createShape"></div>
+          </section>
+          <aside class="create-inspector inset-panel create-studio-only" aria-label="Inspector de pista" id="createInspector"></aside>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-workstation" class="app-view active" role="tabpanel" aria-labelledby="tab-workstation">
+
+
+      <section class="main-rack hardware-panel">
+        <div class="track-header">
+          <div class="track-copy"><span class="project-mark" aria-hidden="true">◈</span>
+            <span id="trackKicker" class="overline"></span>
+            <h2 id="trackTitle" aria-live="polite">Cargando…</h2>
+          </div>
+          <div id="trackMeta" class="track-meta"></div>
+        </div>
+
+        <section class="compact-control-strip inset-panel" aria-label="Controles generales de reproducción">
+          <div class="control-group transport-group">
+            <span class="mini-label">Reproducción</span>
+            <select id="playbackMode" aria-label="Fuente de audio"><option value="live">Partitura en vivo</option><option value="mastered">Máster</option></select>
+            <select id="soundbankMode" aria-label="Banco en vivo"><option value="megadrive">Mega Drive · muestras</option><option value="snes">SNES · muestras</option><option value="timber">Timber</option><option value="prism">Prism</option><option value="voltage">Voltage</option><option value="factory">Chamber</option><option value="velvet">Velvet</option><option value="circuit">Circuit</option><option value="original">Studio Compact</option><option value="chip">Chip Core</option></select>
+            <button id="playButton" class="compact-button amber" type="button" aria-label="Reproducir la pieza">▶ <span>Reproducir</span></button>
+            <button id="pauseButton" class="compact-button" type="button" aria-label="Pausar la pieza">Ⅱ <span>Pausa</span></button>
+            <button id="stopButton" class="compact-button" type="button" aria-label="Parar la pieza">■ <span>Parar</span></button>
+            <a id="midiLink" class="compact-button" href="#" download>MIDI</a>
+          </div>
+          <label class="inline-control"><span>VOL</span><input id="volumeSlider" type="range" min="-36" max="6" value="-3" step="0.5"><output id="volumeValue">−3.0</output></label>
+
+          <label class="inline-control tempo-control"><span>TEMPO</span><input id="tempoSlider" type="range" min="60" max="150" value="100" step="1"><output id="tempoValue">100%</output><b id="bpmValue">120</b></label>
+
+<details class="desk-disclosure playback-settings"><summary>Ajustes</summary><div class="advanced-playback">          <label class="inline-control"><span>TOPE</span><input id="ceilingSlider" type="range" min="-12" max="0" value="-1" step="0.1"><output id="ceilingValue">−1.0</output></label>          <div class="pitch-control">
+            <span class="mini-label">Altura / Tono</span>
+            <button data-pitch="-12">−12</button><button data-pitch="-1">−1</button><button id="pitchReset">0</button><button data-pitch="1">+1</button><button data-pitch="12">+12</button>
+            <output id="pitchValue">0 st</output><b id="keyValue">C</b>
+          </div></div></details>          <div class="transport-readout" role="status" aria-live="polite"><span id="transportState">LISTO</span><strong id="transportTime">00:00 / 00:00</strong></div>
+        </section>
+
+
+        <div class="scrub-module inset-panel"><input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Avanzar por el bucle"></div>
+
+        <div class="workstation-grid">
+
+
+          <section class="roll-column">
+            <div class="studio-tools">
+              <span id="studioDraftLabel" class="module-label">PARTITURA DEL CATÁLOGO</span>
+              <button id="studioCreateToggle" type="button" aria-expanded="false" aria-controls="studiocreatePanel">Nueva idea</button>
+              <button id="studioPerformanceToggle" type="button" aria-expanded="false" aria-controls="studioperformancePanel">Interpretación</button>
+              <button id="studioOpenCreate" type="button" title="Escuchá estas notas con el motor de síntesis">Abrir en Crear</button>
+              <div class="studio-history"><button id="studioUndo" type="button" disabled>Deshacer</button><button id="studioRestore" type="button" disabled>Restaurar original</button><button id="studioExport" type="button">JSON ↓</button><button id="studioWav" type="button">WAV ↓</button></div>
+            </div>
+            <section id="studiocreatePanel" class="studio-tool-panel" aria-label="Crear un boceto" hidden>
+              <div class="studio-control-row">
+                <label>Motor de ideas<select id="studioGenerator"><option value="instrumentarium">Conjunto</option><option value="pocket">Groove</option><option value="conversation">Diálogo de frases</option><option value="atlas">Atlas de géneros</option><option value="cycles">Ciclos entrelazados</option></select></label>
+                <label>Estilo<select id="studioVariant"></select></label>
+                <label>Semilla<input id="studioSeed" type="number" min="0" max="99999" step="1" value="7"></label>
+                <button id="studioCreate" class="studio-primary" type="button">Crear boceto</button>
+              </div>
+              <div id="studioAtlasControls" class="studio-control-row" hidden><label>Gramática melódica<select id="studioMelodyGenre"></select></label><label>Densidad <output id="studioDensityValue">52%</output><input id="studioDensity" type="range" min="10" max="95" value="52"></label></div>
+              <div id="studioPhraseControls" class="studio-control-row" hidden><label>Espacio<input id="studioSpace" type="range" min="0" max="100" value="50"></label><label>Fuerza de respuesta<input id="studioAnswer" type="range" min="0" max="100" value="60"></label></div>
+              <div id="studioCycleControls" class="studio-control-row" hidden>
+                <label>Ciclo 1 · pasos / golpes<span><input id="studioPeriod1" aria-label="Pasos del ciclo 1" type="number" min="1" max="32" value="8"><input id="studioHits1" aria-label="Golpes del ciclo 1" type="number" min="0" max="32" value="3"></span></label>
+                <label>Ciclo 2 · pasos / golpes<span><input id="studioPeriod2" aria-label="Pasos del ciclo 2" type="number" min="1" max="32" value="12"><input id="studioHits2" aria-label="Golpes del ciclo 2" type="number" min="0" max="32" value="5"></span></label>
+                <label>Ciclo 3 · pasos / golpes<span><input id="studioPeriod3" aria-label="Pasos del ciclo 3" type="number" min="1" max="32" value="16"><input id="studioHits3" aria-label="Golpes del ciclo 3" type="number" min="0" max="32" value="5"></span></label>
+                <label>Duración del paso<select id="studioSpacing"><option value="0.25">¼ de pulso</option><option value="0.5" selected>½ pulso</option><option value="1">1 pulso</option></select></label>
+              </div>
+              <p>Creá un boceto local separado. La partitura actual queda en la lista del navegador.</p>
+            </section>
+            <section id="studioperformancePanel" class="studio-tool-panel" aria-label="Ajustar la interpretación" hidden>
+              <div class="studio-control-row"><label>Carácter<select id="studioFeel"><option value="pocket">Con groove</option><option value="grid">Recto</option><option value="jitter">Suelto</option></select></label><label>Intensidad <output id="studioAmountValue">65%</output><input id="studioAmount" type="range" min="0" max="100" value="65"></label><label>Swing %<input id="studioSwing" type="number" min="0" max="60" value="12"></label><button id="studioApplyPerformance" type="button">Aplicar cambios</button></div>
+              <p>Ajustá el ritmo, la duración y la dinámica sin cambiar la altura ni el inicio escrito de las notas.</p>
+            </section>
+            <div class="roll-frame">
+              <canvas id="pianoRoll" width="1800" height="690" aria-label="Editor de notas. Hacé clic en una nota para editarla o usá el selector de abajo."></canvas>
+              <div class="roll-readout roll-left"><span>POSICIÓN</span><strong id="positionReadout">COMPÁS 01</strong></div>
+              <div class="roll-readout roll-right"><span>EN USO</span><strong id="activeReadout">00 VOCES</strong></div>
+            </div>
+            <form id="studioEdit" class="studio-note-editor" aria-label="Editar la nota seleccionada">
+              <label>Instrumento<select id="studioTrack"></select></label><label>Nota<select id="studioNote"></select></label>
+              <label>MIDI<input id="studioPitch" type="number" min="0" max="127" step="1" required></label><label>Pulso<input id="studioBeat" type="number" min="0" step="any" required></label><label>Duración<input id="studioDuration" type="number" min="0.001" step="any" required></label><label>Intensidad<input id="studioVelocity" type="number" min="1" max="127" step="1" required></label><button id="studioApplyEdit" type="submit">Aplicar</button>
+            </form>
+            <p id="studioStatus" class="studio-status" role="status" aria-live="polite"></p>
+<div class="studio-dock"><div class="dock-tabs" role="tablist" aria-label="Paneles del estudio"><button id="dock-tab-instruments" role="tab" aria-selected="true" aria-controls="dock-instruments" data-dock="instruments">Instrumentos</button><button id="dock-tab-mixer" role="tab" aria-selected="false" aria-controls="dock-mixer" tabindex="-1" data-dock="mixer">Mezcla</button><button id="dock-tab-notes" role="tab" aria-selected="false" aria-controls="dock-notes" tabindex="-1" data-dock="notes">Notas de la partitura</button><span class="dock-caption">COMPOSICIÓN ACTUAL</span></div>            <section id="dock-instruments" class="studio-ensemble dock-panel" role="tabpanel" aria-labelledby="dock-tab-instruments"><div id="studioInstruments"></div></section><section id="dock-mixer" class="instrument-column dock-panel" role="tabpanel" aria-labelledby="dock-tab-mixer" hidden>
+            <div class="column-head"><span class="module-label">MEZCLADOR</span><button id="resetInstruments" class="micro-button" type="button">Restablecer</button></div>
+            <div id="instrumentActivity" class="instrument-activity"></div>
+          </section><section id="dock-notes" class="score-notes dock-panel" role="tabpanel" aria-labelledby="dock-tab-notes" hidden><p id="trackDescription"></p><div class="analysis-grid">
+              <article><span>FORMA</span><p id="formText"></p></article>
+              <article><span>ARMONÍA</span><p id="harmonyText"></p></article>
+              <article><span>DISTRIBUCIÓN DE VOCES</span><p id="voiceText"></p></article>
+              <article><span>DIRECCIÓN</span><p id="directionText"></p></article>
+            </div>
+            </section>
+</div>
+          </section>
+
+          <aside class="browser-rack inset-panel">
+            <div class="browser-head"><div><span class="overline">PIEZAS</span><h3 id="categoryTitle">Categoría</h3></div><div class="browser-head-actions"><button id="loadCompositionButton" class="micro-button" type="button">Cargar JSON</button><span id="categoryCount" class="count-badge">10</span></div></div>
+            <input id="compositionFileInput" type="file" accept="application/json,.json" aria-label="Archivos JSON de composiciones" multiple hidden>
+            <p id="localImportStatus" class="local-import-status" role="status" aria-live="polite">140 composiciones · biblioteca local</p>
+      <details class="category-picker"><summary>Explorar categorías</summary><nav id="categoryTabs" class="category-tabs" aria-label="Categorías de composiciones"></nav></details>
+            <label class="field-label"><span>BUSCAR</span><input id="searchInput" type="search" aria-label="Buscar composiciones" placeholder="Buscar piezas…"></label>
+            <details class="catalog-filters desk-disclosure"><summary>Filtros</summary><label class="field-label"><span>ESTADO EDITORIAL</span><select id="qualityFilter"><option value="all">Todas</option><option value="curated">Aprobadas</option><option value="review">Revisión</option></select></label></details>
+            <div id="trackList" class="track-list"></div>
+            <div id="trackEmpty" class="empty-state" hidden><strong>No hay coincidencias.</strong><p>Borrá la búsqueda o el filtro editorial.</p><button id="clearTrackFilters" class="micro-button" type="button">Quitar filtros</button></div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-recipe" class="app-view" role="tabpanel" aria-labelledby="tab-recipe" hidden>
+      <section class="harness-rack hardware-panel">
+        <div class="view-heading">
+          <div>
+            <span class="overline">GENERADOR V3</span>
+            <h2>Armá una receta para componer</h2>
+            <p>Esta receta parte de la mezcla, la forma, la paleta y las decisiones de escritura guardadas en la composición. Exportá el JSON para usarlo con la skill Game Music Composer.</p>
+            <p id="recipeCueStatus" class="recipe-cue-status">Elegí una composición en Estudio para cargar su receta.</p>
+          </div>
+          <div class="heading-actions"><button id="resetHarness" class="metal-button">Restablecer</button><button id="downloadHarness" class="metal-button">Descargar JSON</button><button id="copyHarness" class="metal-button amber">Copiar JSON</button></div>
+        </div>
+        <div class="recipe-guide" role="note">
+          <strong>Pasos de la receta</strong>
+          <ol><li>Cargá una pieza</li><li>Revisá el pedido y la mezcla</li><li>Ajustá las voces si hace falta</li><li>Exportar JSON</li></ol>
+          <p>Restablecer recupera la receta de la pieza para la versión 3.0.0 del generador. La skill escribe y valida la partitura JSON, el MIDI y el audio.</p>
+        </div>
+        <div class="recipe-layout">
+          <nav id="harnessSections" class="harness-sections"></nav>
+          <div class="recipe-center">
+            <div id="harnessPanel" class="harness-panel inset-panel"></div>
+          </div>
+          <p id="harnessJsonHelp" class="sr-only">La vista previa del JSON es solo de lectura. Usá Copiar JSON o Descargar JSON para leer la receta en un editor.</p>
+          <pre id="harnessJson" class="harness-json inset-panel" aria-hidden="true"></pre>
+        </div>
+      </section>
+    </section>
+
+
+    <section id="view-soundbank" class="app-view" role="tabpanel" aria-labelledby="tab-soundbank" hidden>
+      <section class="bank-rack hardware-panel">
+        <div class="view-heading bank-heading">
+          <div><span class="overline">SÍNTESIS Y MULTIMUESTRAS</span><h2>Elegí una paleta de sonidos</h2><p>Elegí una paleta y probá un sonido. Las muestras tienen el nivel equilibrado y conservan la dinámica de los ataques suaves y fuertes.</p></div>
+          <div class="heading-actions"><select id="bankPaletteSelect" aria-label="Paleta del banco de sonidos"></select><a class="metal-button" href="FACTORY-BANK-INTEGRATION.md">Notas de Factory Bank</a></div>
+        </div>
+        <div class="bank-palette-overview">
+        <details class="bank-console-packs bank-previous-palettes" open>
+          <summary>01–02 · Sonidos de consolas · Mega Drive / SNES</summary>
+          <p>Muestras de emulador para el editor de notas. Las demos nativas respetan el límite de voces de cada consola. La mezcla y la exportación WAV usan varias muestras.</p>
+          <div class="soundbank-compare console-palette-grid">
+            <article data-soundbank-card="megadrive"><span>01 · YM2612 + PSG</span><strong>Mega Drive</strong><p>12 sonidos FM originales de cuatro operadores, onda cuadrada y ruido. La versión nativa usa seis voces FM, tres tonos PSG y ruido.</p><button class="micro-button" type="button" data-use-soundbank="megadrive">Usar muestras</button><a class="micro-button" href="downloads/megadrive-soundpack.zip" download>Descargar pack VGM</a><audio controls preload="none" aria-label="Demo de Mega Drive con emulación nativa" src="assets/console-packs/megadrive-demo.wav"></audio></article>
+            <article data-soundbank-card="snes"><span>02 · BRR + S-DSP</span><strong>SNES</strong><p>16 instrumentos BRR originales. La versión nativa tiene ocho voces, envolventes DSP, interpolación y eco de hardware.</p><button class="micro-button" type="button" data-use-soundbank="snes">Usar muestras</button><a class="micro-button" href="downloads/snes-soundpack.zip" download>Descargar pack SPC</a><audio controls preload="none" aria-label="Demo de SNES con emulación nativa" src="assets/console-packs/snes-demo.wav"></audio></article>
+          </div>
+        </details>
+        <div class="soundbank-compare" aria-label="Bancos en vivo">
+          <article data-soundbank-card="timber"><span>03 · MODAL</span><strong>Timber</strong><p>Cuerdas pulsadas, martillos de fieltro, madera resonante y aire. Modelos propios para guitarras, teclas, vientos y percusión.</p><button class="micro-button" type="button" data-use-soundbank="timber">Usar Timber</button></article>
+          <article data-soundbank-card="prism"><span>04 · FM</span><strong>Prism</strong><p>Operadores sensibles a la intensidad, metal percutido y bajo eléctrico redondo. El ataque brillante da paso a un sonido más suave.</p><button class="micro-button" type="button" data-use-soundbank="prism">Usar Prism</button></article>
+          <article data-soundbank-card="voltage"><span>05 · SUSTRACTIVA</span><strong>Voltage</strong><p>Osciladores de banda limitada, espectros móviles, desafinación controlada y batería con pegada. Etapas no lineales con sobremuestreo.</p><button class="micro-button" type="button" data-use-soundbank="voltage">Usar Voltage</button></article>
+        </div>
+        <details class="bank-previous-palettes">
+          <summary>06–10 · Chamber, Velvet, Circuit, Compact and Chip</summary>
+          <div class="soundbank-compare">
+            <article data-soundbank-card="factory"><span>06 · MULTIMUESTRA</span><strong>Chamber</strong><p>Instrumentos de cámara grabados con licencia CC0 y síntesis original. Varios registros y capas de intensidad con ataques alternativos cuando hay grabaciones disponibles.</p><button class="micro-button" type="button" data-use-soundbank="factory">Usar Chamber</button></article>
+            <article data-soundbank-card="velvet"><span>07 · MAGNÉTICA</span><strong>Velvet</strong><p>Síntesis de lengüetas y varillas, transitorios suaves y una leve oscilación de cinta.</p><button class="micro-button" type="button" data-use-soundbank="velvet">Usar Velvet</button></article>
+            <article data-soundbank-card="circuit"><span>08 · ELECTRÓNICA</span><strong>Circuit</strong><p>Dos osciladores, envolventes espectrales que se cierran y ataques de bajo firmes.</p><button class="micro-button" type="button" data-use-soundbank="circuit">Usar Circuit</button></article>
+            <article data-soundbank-card="original"><span>09 · COMPACTA</span><strong>Studio Compact</strong><p>46 instrumentos reconstruidos con resonancias de cuerpo, ataques naturales y bucles de sustain suaves.</p><button class="micro-button" type="button" data-use-soundbank="original">Usar Compact</button></article>
+            <article data-soundbank-card="chip"><span>10 · SÍNTESIS</span><strong>Chip Core</strong><p>Ondas de pulso, triángulo, ruido y batería sintetizadas con Web Audio.</p><button class="micro-button" type="button" data-use-soundbank="chip">Usar Chip Core</button></article>
+          </div>
+        </details>
+        </div>
+        <div class="bank-layout">
+          <aside class="bank-browser inset-panel">
+            <div class="bank-browser-head"><span class="module-label">BUSCADOR DE SONIDOS</span><strong id="bankPatchCount">54</strong></div>
+            <label class="field-label"><span>BUSCAR</span><input id="bankSearch" type="search" aria-label="Buscar sonidos" placeholder="bajo, coro, cristal…"></label>
+            <label class="field-label"><span>FAMILIA</span><select id="bankFamily"><option value="all">Todas las familias</option></select></label>
+            <div id="bankPatchList" class="bank-patch-list"></div>
+            <div id="bankEmpty" class="empty-state" hidden><strong>No hay coincidencias.</strong><p>Probá otro nombre o familia.</p><button id="clearBankFilters" class="micro-button" type="button">Quitar filtros</button></div>
+          </aside>
+          <section class="bank-inspector">
+            <div class="bank-hero inset-panel">
+              <div><span id="bankFamilyLabel" class="overline">FAMILIA</span><h3 id="bankTitle">Elegí un sonido</h3><code id="bankId">—</code></div>
+              <div class="bank-profile-switch"><button class="active" data-bank-profile="neo16">Multimuestra</button><button data-bank-profile="neo32">Vista previa a 44,1 kHz</button></div>
+            </div>
+            <div class="bank-metrics">
+              <article class="inset-panel"><span>TIPO</span><strong id="bankType">—</strong></article>
+              <article class="inset-panel"><span>RANGO</span><strong id="bankRange">—</strong></article>
+              <article class="inset-panel"><span>BASES</span><strong id="bankRoots">—</strong></article>
+              <article class="inset-panel"><span>REGIONES</span><strong id="bankRegions">—</strong></article>
+            </div>
+            <div class="bank-tags inset-panel"><span class="module-label">CARÁCTER</span><div id="bankTags"></div></div>
+            <div class="bank-keyboard inset-panel">
+              <div class="bank-keyboard-head"><div><span class="module-label">ESCUCHAR</span><strong id="bankAuditionStatus" role="status" aria-live="polite">LISTO</strong></div><label><span>INTENSIDAD</span><input id="bankVelocity" type="range" min="1" max="127" value="96"><output id="bankVelocityValue">96</output></label></div>
+              <div id="bankKeys" class="bank-keys"></div>
+              <p id="bankProfileNote">Neo-16 usa las regiones de muestras incluidas y funciona al abrir el sitio desde el disco.</p>
+            </div>
+            <div class="bank-region-panel inset-panel"><div class="section-line"><h3>Mapa de regiones</h3><span id="bankProfileLabel">NEO-16</span></div><div id="bankRegionTable" class="bank-region-table"></div></div>
+          </section>
+          <aside class="bank-usage inset-panel">
+            <span class="module-label">ASIGNACIONES DE LA PIEZA</span>
+            <h3 id="bankCueTitle">—</h3>
+            <p id="bankCoverageText">Elegí una composición en Estudio para ver qué sonidos de Factory Bank usa.</p>
+            <div id="bankCueMap" class="bank-cue-map"></div>
+            <div class="bank-license"><span>ORIGEN</span><p>Grabaciones de Chamber, síntesis original y muestras de consolas emuladas. Falta comparar con las consolas reales. La skill incluye créditos y límites de fidelidad.</p><span>LICENCIA</span><strong>CC0-1.0</strong></div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-review" class="app-view" role="tabpanel" aria-labelledby="tab-review" hidden>
+      <section class="review-rack hardware-panel">
+        <div class="view-heading">
+          <div><span class="overline">ANÁLISIS SIMBÓLICO DETERMINISTA</span><h2>Revisión de la composición</h2><p>Antes de generar el audio, se revisan la partitura, el fraseo, los rasgos del género, la orquestación y la expresión. Los datos se pueden reproducir. El criterio artístico queda en tus manos.</p></div>
+          <div class="review-summary"><div><span>COMPUESTAS</span><strong id="reviewPass1">—</strong></div><div><span>INTERPRETADAS</span><strong id="reviewFinal">—</strong></div><div><span>PROM.</span><strong id="reviewAverage">—</strong></div></div>
+        </div>
+        <div class="review-layout">
+          <aside class="review-track inset-panel"><span class="module-label">COMPOSICIÓN ACTUAL</span><h3 id="reviewTitle"></h3><p id="reviewSubtitle"></p><div id="reviewScore" class="big-score">—</div><span id="reviewStatus" class="review-status"></span></aside>
+          <section class="review-main">
+            <div id="dimensionGrid" class="dimension-grid"></div>
+            <div class="critique-grid"><article class="inset-panel"><span class="module-label">CRÍTICA</span><ul id="critiqueList"></ul></article><article class="inset-panel"><span class="module-label">ACCIONES INDICADAS</span><ul id="actionList"></ul></article></div>
+          </section>
+          <aside class="review-rubric inset-panel"><span class="module-label">CRITERIOS</span><div id="rubricList"></div></aside>
+        </div>
+      </section>
+    </section>
+    </main>
+
+
+
+  </div>
+
+  <div id="appNotice" class="app-notice" role="status" aria-live="polite" hidden></div>
+
+  <audio id="audioPlayer" preload="none" loop></audio>
+  <script src="data/catalog.js"></script>
+  <script src="data/harness.js"></script>
+  <script src="data/libraries.js"></script>
+  <script src="data/reviews.js"></script>
+  <script src="data/factory-bank-previews.js"></script>
+  <script src="data/soundbank-levels.js"></script>
+  <script src="live-engine.js"></script>
+  <script src="atelier/music.js"></script>
+  <script src="atelier/visuals.js"></script>
+  <script src="atelier/atelier.js"></script>
+  <script src="atelier/instruments.js"></script>
+  <script src="studio-score.js"></script>
+  <script src="studio-atelier.js"></script>
+  <script src="engine/core.js"></script>
+  <script src="engine/labels-en.js"></script>
+  <script src="engine/labels-es.js"></script>
+  <script src="engine/native-bridge.js"></script>
+  <script src="engine/director-runtime.js"></script>
+  <script src="create.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

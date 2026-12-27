@@ -49,7 +49,8 @@ def load_cue(path: Path) -> dict:
 def local_path(value: str) -> Path | None:
     if value.startswith(("#", "http://", "https://", "mailto:", "data:", "javascript:")):
         return None
-    return ROOT / value.split("?", 1)[0].split("#", 1)[0]
+    path = ROOT / value.split("?", 1)[0].split("#", 1)[0]
+    return path / "index.html" if path.is_dir() else path
 
 
 def main() -> int:
@@ -57,6 +58,15 @@ def main() -> int:
     warnings: list[str] = []
     parser = MarkupAudit()
     parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+
+    spanish = MarkupAudit()
+    spanish.feed((ROOT / "es/index.html").read_text(encoding="utf-8"))
+    if sorted(spanish.ids) != sorted(parser.ids):
+        errors.append("English and Spanish controls must match")
+    for kind, reference in spanish.references:
+        if reference == "../":  # The Spanish page sets its base to the showcase root.
+            reference = "./"
+        parser.references.append((kind, reference))
 
     duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
     if duplicates:
