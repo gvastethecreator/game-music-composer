@@ -1,0 +1,191 @@
+namespace music
+
+priv const CLOCK: u64 = 1789773
+priv const TICK: u64 = 735
+@derive(Copy)
+priv struct Register {
+    active: bool = false, timer: u64 = 0, level: u64 = 0, duty: u64 = 0,
+}
+
+priv fn pulse_width(duty: f64) -> u64 fails { Invalid } {
+    if duty == 0.125 { return 0 }
+    if duty == 0.25 { return 1 }
+    if duty == 0.5 { return 2 }
+    if duty == 0.75 { return 3 }
+    fail Invalid { reason: "Illegal pulse duty" }
+}
+
+priv fn register_at(note: Note, ch: u64, age: u64) -> Register fails { Invalid } {
+    let p = note.patch
+    let amp = (note.vel.to_f64()*15.0/127.0).round_ties_even()
+    let level = (amp-(age.to_f64()*p.drop).round_ties_even()).max(0.0)
+    if level > 15.0 { fail Invalid { reason: "4-bit volume exceeded" } }
+    if ch == 3 {
+        let timer = note.pitch + (if age < 3 { age.to_i64() } else { 3 })*p.sweep
+        if timer < 0 || timer > 15 { fail Invalid { reason: "Noise index outside 0-15" } }
+        return Register { active: true, timer: timer.to_u64(), level: level.to_u64() }
+    }
+    let pitch = note.pitch.to_f64()
+    let duty: u64 = 0
+    if ch == 2 {
+        let kick: [f64;3] = [24.0,12.0,5.0]
+        if p.kick && age < 3 { pitch += kick[age] }
+    } else {
+        if p.arp.is_empty() || (!p.change.is_empty() && p.change.len() != 2) { fail Invalid { reason: "Check arp and change" } }
+        duty = pulse_width(p.duty)?
+        if !p.change.is_empty() && age.to_f64() >= p.change[0] { duty = pulse_width(p.change[1])? }
+        pitch += p.arp[age%p.arp.len()].to_f64()
+        let v = if age > p.wait { age-p.wait } else { 0 }
+        pitch += p.vib*(v.to_f64()*TAU/10.0).sin()/100.0
+    }
+    let hz = 440.0*((pitch-69.0)/12.0).exp2()
+    let timer = (CLOCK.to_f64()/(if ch == 2 { 32.0 } else { 16.0 })/hz).round_ties_even()-1.0
+    if timer > 2047.0 || timer < (if ch == 2 { 2.0 } else { 8.0 }) {
+        fail Invalid { reason: "Unplayable NES pitch $pitch" }
+    }
+    Register { active: true, timer: timer.to_u64(), level: if ch == 2 { 1 } else { level.to_u64() }, duty }
+}
+
+priv fn sequence(s: Score) -> Vec<Register> fails { Invalid } {
+    let ticks = (s.total+TICK-1)/TICK
+    let rows = Vec.filled(ticks*4, Register {})
+    for part in s.parts {
+        let ch: u64 = match part.source { "p1" => 0, "p2" => 1, "tri" => 2, _ => 3 }
+        for note in part.notes {
+            let start = (note.frame.to_f64()/735.0).round_ties_even().to_i64()
+            let stop = ((note.frame+note.duration.to_i64()).to_f64()/735.0).round_ties_even().to_i64()
+            if stop <= start { fail Invalid { reason: "Gate disappears at 60 Hz on ${part.name}" } }
+            for age in 0..(stop-start).to_u64() {
+                let n = ticks.to_i64()
+                let tick = (((start+age.to_i64())%n+n)%n).to_u64()
+                let i = 4*tick+ch
+                if rows[i].active { fail Invalid { reason: "Overlap on ${part.source} at tick $tick" } }
+                rows[i] = register_at(note,ch,age)?
+            }
+        }
+    }
+    rows
+}
+
+priv fn reg(mut b: std.bytes.Bytes, address: u64, value: u64) {
+    b.push_byte(0xb4)
+    b.push_byte(address.to_u8())
+    b.push_byte(value.to_u8())
+}
+
+priv fn vgm(rows: Vec<Register>, total: u64) -> Vec<u8> {
+    let data = std.bytes.Bytes.new()
+    reg(mut data,21,11)
+    reg(mut data,1,8)
+    reg(mut data,5,8)
+    reg(mut data,8,255)
+    reg(mut data,15,8)
+    for tick in 0..(rows.len()/4) {
+        for ch in 0..4 {
+            let i = tick*4+ch
+            let row = rows[i]
+            let last = if tick == 0 { Register {} } else { rows[i-4] }
+            if tick > 0 && row.active == last.active && row.timer == last.timer
+                && row.level == last.level && row.duty == last.duty { continue }
+            if ch == 2 {
+                reg(mut data,21,if row.active { 15 } else { 11 })
+            } else {
+                reg(mut data,ch*4,48+row.level+64*row.duty)
+            }
+            if row.active {
+                reg(mut data,ch*4+2,row.timer & 255)
+                if ch != 3 && (!last.active || (last.timer >> 8) != (row.timer >> 8)) {
+                    reg(mut data,ch*4+3,8+(row.timer >> 8))
+                }
+            }
+        }
+        let left = total-tick*TICK
+        data.push_byte(0x61)
+        data.push_u16_le((if left < TICK { left } else { TICK }).to_u16())
+    }
+    data.push_byte(0x66)
+    let b = std.bytes.Bytes.new()
+    b.push_str("Vgm ")
+    for word in 1..64 {
+        let value: u64 = match word {
+            1 => data.len()+252, 2 => 0x171, 6 | 8 => total, 7 => 256-28, 9 => 60,
+            13 => 256-52, 33 => CLOCK, _ => 0,
+        }
+        b.push_u32_le(value.to_u32())
+    }
+    b.push_bytes(data.view_of())
+    std.bytes.Bytes.into_vec(move b)
+}
+
+priv fn chip(s: Score, rows: Vec<Register>) -> Vec<Stereo> {
+    let period: [u64;16] = [4,8,16,32,64,96,128,160,202,254,380,508,762,1016,2034,4068]
+    let widths: [u64;4] = [1,2,4,6]
+    let bits = Vec.with_capacity<u64>(32767)
+    let lfsr: u64 = 1
+    for i in 0..32767 {
+        bits.push(1-(lfsr & 1))
+        lfsr = (lfsr >> 1) | (((lfsr ^ (lfsr >> 1)) & 1) << 14)
+    }
+    let phase: [f64;4] = [0.0,0.0,0.0,0.0]
+    let cycles: [u64;4] = [8,8,32,32767]
+    let audio = Vec.with_capacity<f32>(2*s.total)
+    for tick in 0..(rows.len()/4) {
+        let speed: [f64;4] = [0.0,0.0,0.0,0.0]
+        for ch in 0..4 {
+            let i = 4*tick+ch
+            let r = rows[i]
+            if !r.active { continue }
+            let divisor = if ch == 3 { period[r.timer] } else { (1+r.timer)*(if ch == 2 { 1 } else { 2 }) }
+            speed[ch] = CLOCK.to_f64()/(88200.0*divisor.to_f64())
+            if ch < 2 && (tick == 0 || !rows[i-4].active || (rows[i-4].timer >> 8) != (r.timer >> 8)) {
+                phase[ch] = 0.0
+            }
+        }
+        for j in 0..1470 {
+            if audio.len() == 2*s.total { break }
+            let y: [u64;4] = [0,0,0,0]
+            for ch in 0..4 {
+                let r = rows[4*tick+ch]
+                if !r.active { continue }
+                let step = (phase[ch]+j.to_f64()*speed[ch]).to_u64()%cycles[ch]
+                if ch == 2 { y[ch] = if step < 16 { 15-step } else { step-16 } }
+                else if ch == 3 { y[ch] = r.level * bits[step] }
+                else if (step+7)%8 < widths[r.duty] { y[ch] = r.level }
+            }
+            let pulses = (y[0]+y[1]).to_f64()
+            let tnd = y[2].to_f64()/8227.0+(y[3].to_f32()/12241.0).to_f64()
+            audio.push((95.88*pulses/(8128.0+100.0*pulses)+159.79*tnd/(1.0+100.0*tnd)).to_f32())
+        }
+        for ch in 0..4 {
+            let a = phase[ch]+1470.0*speed[ch]
+            let length = cycles[ch].to_f64()
+            phase[ch] = a - (a/length).floor()*length
+        }
+    }
+    let taps = sinc(2)
+    let filtered = Vec.with_capacity<f64>(s.total)
+    for i in 0..s.total {
+        let y: f32 = 0.0
+        for j in 0..41 { y += taps[j]*audio[(2*i+audio.len()+j-20)%audio.len()] }
+        filtered.push(y.to_f64()*0.5)
+    }
+    let cutoffs: [f64;3] = [90.0,440.0,14000.0]
+    for hz in cutoffs {
+        let k = (PI*hz/44100.0).tan()
+        let b = (if hz < 1000.0 { 1.0 } else { k })/(1.0+k)
+        let b1 = if hz < 1000.0 { -b } else { b }
+        let a = (k-1.0)/(k+1.0)
+        let pre = if s.total < SR { s.total } else { SR }
+        let z: f64 = 0.0
+        for i in 0..(s.total+pre) {
+            let j = (s.total+i-pre)%s.total
+            let x = filtered[j]
+            let y = b*x+z
+            z = b1*x-a*y
+            if i >= pre { filtered[j] = y }
+        }
+    }
+    let mix = Vec.with_capacity<Stereo>(s.total)
+    for x in filtered { mix.push(Stereo { l: x.to_f32(), r: x.to_f32() }) }
+    mix
+}

@@ -1,0 +1,136 @@
+namespace music
+
+priv fn add(mut x: Vec<Stereo>, y: Vec<Stereo>) {
+    for i in 0..x.len() {
+        x[i].l += y[i].l
+        x[i].r += y[i].r
+    }
+}
+
+priv fn limit(m: Levels, ceiling: f64) -> f64 {
+    (ceiling-m.hot).min(-4.0-milli(m.peak4))
+}
+
+priv fn export(s: Score, text: str, dir: str, target: f64) needs { std.sys.Fs, std.sys.Stdio }
+    fails { Invalid, std.sys.IoError, std.json.Bad, std.Malformed } {
+    let report = std.json.Writer.with_capacity(8192)
+    report.begin_object()
+    report.field_str("mode",s.mode)
+    inspect(s,mut report)?
+    let looping = s.mode == "loop"
+    let ceiling: f64 = if s.mode == "ambient" { -19.0 } else { -16.0 }
+    let moments: Vec<Vec<f64>> = []
+    for part in s.parts { moments.push([]) }
+    let mix: Vec<Stereo> = []
+    let stems: Vec<Vec<Stereo>> = []
+    let extra: f64 = 1000.0
+    let vgm_data: Vec<u8> = []
+    if s.nes {
+        let rows = sequence(s)?
+        mix = chip(s,rows)
+        vgm_data = vgm(rows,s.total)
+    } else {
+        let takes = bank("../assets")?
+        let ir = impulse(s.room)
+        if s.layers.len() == 1 {
+            mix = mix_layer(s,s.layers[0],takes,ir,mut moments)?
+        } else {
+            mix = Vec.filled(s.total,Stereo {})
+            for i in 0..s.layers.len() {
+                let stem = mix_layer(s,s.layers[i],takes,ir,mut moments)?
+                extra = extra.min(limit(levels(stem,looping)?,ceiling))
+                add(mut mix,stem)
+                if i > 0 && i+1 < s.layers.len() {
+                    extra = extra.min(limit(levels(mix,looping)?,ceiling))
+                }
+                stems.push(stem)
+            }
+        }
+    }
+    let m = levels(mix,looping)?
+    let trim = (target-m.lufs).min(limit(m,ceiling)).min(extra)
+    let g = gain(trim)
+    report.field_f64("gain_db",milli(trim))
+    report.field_f64("target_lufs",target)
+    report.field_f64("limit400_lufs",ceiling)
+    if looping {
+        let span: Vec<u64> = [0,s.total]
+        report.field("loop_frames",span)
+    } else { report.field_null("loop_frames") }
+    std.sys.Fs.make_dir_all(dir)?
+    if s.nes { std.sys.Fs.write(std.path.join(dir,"loop.vgm"),vgm_data)? }
+    save(std.path.join(dir,"mix.wav"),mut mix,g.to_f32())?
+    report.key("audio")
+    report.begin_object()
+    let (hot,valid) = measure(mut report,"mix",mix,looping,ceiling)?
+    let ok = valid
+    let residual: f64 = 0.0
+    if !stems.is_empty() {
+        let state = Vec.filled(s.total,Stereo {})
+        let name = ""
+        for i in 0..stems.len() {
+            let layer = s.layers[i]
+            if i > 0 { name.push("+") }
+            name.push(layer)
+            save(std.path.join(dir,"$layer.wav"),mut stems[i],g.to_f32())?
+            let checked = measure(mut report,layer,stems[i],looping,ceiling)?
+            if !checked.1 { ok = false }
+            add(mut state,stems[i])
+            if i > 0 && i+1 < stems.len() {
+                let partial = measure(mut report,name,state,looping,ceiling)?
+                if !partial.1 { ok = false }
+            }
+        }
+        for i in 0..s.total {
+            residual = residual.max((mix[i].l-state[i].l).abs().to_f64()).max((mix[i].r-state[i].r).abs().to_f64())
+        }
+        if db(residual) > -110.0 { ok = false }
+    }
+    report.end_object()
+    if !stems.is_empty() { report.field_f64("sum_error_db",milli(db(residual))) }
+    chapters(s,mix,mut report)?
+    ranking(s,moments,g,hot,mut report)
+    report.end_object()
+    let json = std.json.Writer.finish(move report)
+    std.sys.write_text(std.path.join(dir,"score.json"),text)?
+    std.sys.write_text(std.path.join(dir,"checks.json"),std.json.format_pretty(json)?)?
+    let page = std.sys.Fs.read_text("listen.html")?
+    let data = std.json.Cursor.new(json)
+    let info = std.json.Writer.with_capacity(1024)
+    info.begin_object()
+    info.field_str("title",s.title)
+    info.field_f64("bpm",s.bpm)
+    info.field_f64("duration",s.total.to_f64()/44100.0)
+    info.field_bool("loop",looping)
+    info.field_raw("sections",std.text.from_utf8_slice(data.field("sections")?.raw()?)?)?
+    info.field_raw("rank",std.text.from_utf8_slice(data.field("direct_rank_500ms")?.raw()?)?)?
+    info.end_object()
+    let config = std.json.Writer.finish(move info).replace("<","\\u003c")
+    std.sys.write_text(std.path.join(dir,"listen.html"),page.replace("/*SCORE*/",config))?
+    std.sys.Stdio.write_out("${s.title} · ${s.total} frames · ${milli(m.lufs+trim)} LUFS · ${milli(m.peak4+trim)} dBTP\n")?
+    if !ok { fail Invalid { reason: "Inspect levels, layers or boundary in checks.json" } }
+}
+
+priv fn run(args: Vec<str>) needs { std.sys.Fs, std.sys.Stdio }
+    fails { Invalid, std.sys.IoError, std.json.Bad, std.Malformed } {
+    if args.len() < 2 || (args.len() != 2 && (args.len() != 4 || args[2] != "--lufs")) {
+        fail Invalid { reason: "Run from scripts: blood run -- SCORE.json OUT [--lufs -24]" }
+    }
+    let text = std.sys.Fs.read_text(args[0])?
+    let s = read_score(text)?
+    let target = if args.len() == 4 { std.json.decode<f64>(args[3])? } else if s.mode == "ambient" { -25.0 } else { -22.0 }
+    export(s,text,args[1],target)?
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+    provide { std.sys.Host } {
+        run(std.os.args()) catch {
+            Invalid { reason } => {
+                std.sys.Stdio.eprintln(reason)
+                return 1
+            },
+            _ => ?
+        }
+    }
+    0
+}

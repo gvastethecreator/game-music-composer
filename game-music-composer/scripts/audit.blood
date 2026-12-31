@@ -1,0 +1,224 @@
+namespace music
+
+// Start and end share a frame on legato lines. Sort end (0) before start (1).
+priv fn inspect(s: Score, mut w: std.json.Writer) fails { Invalid } {
+    w.key("parts")
+    w.begin_object()
+    for part in s.parts {
+        let edges: Vec<u64> = []
+        let low: i64 = 128
+        let high: i64 = 0
+        let velocities = Set.new<u64>()
+        let cells: Vec<Vec<u64>> = []
+        for j in 0..s.bars { cells.push([]) }
+        for n in part.notes {
+            edges.push(n.start*2+1)
+            let end = n.start+n.duration
+            if end > s.total {
+                edges.push(s.total*2)
+                edges.push(1)
+                edges.push((end-s.total)*2)
+            } else { edges.push(end*2) }
+            if n.pitch < low { low = n.pitch }
+            if n.pitch > high { high = n.pitch }
+            let _fresh = velocities.insert(n.vel)
+            let bar = (n.beat/s.beats).to_u64()
+            let position = ((n.beat - bar.to_f64()*s.beats)*10000.0).round_ties_even().to_u64()
+            cells[bar].push(128*position+n.pitch.to_u64())
+        }
+        edges.sort()
+        let playing: u64 = 0
+        let peak: u64 = 0
+        for edge in edges {
+            if edge%2 == 0 { playing -= 1 } else { playing += 1 }
+            if playing > peak { peak = playing }
+            if peak > part.voices { fail Invalid { reason: "${part.name} exceeds ${part.voices} gates at frame ${edge/2}" } }
+        }
+        let patterns = Map.new<str,u64>()
+        let most: u64 = 0
+        let silent: Vec<u64> = []
+        for i in 0..cells.len() {
+            if cells[i].is_empty() {
+                silent.push(i+1)
+                continue
+            }
+            cells[i].sort()
+            let key = std.json.encode(cells[i])
+            let times = (patterns.lookup(key) ?? 0) + 1
+            patterns.insert(key,times)
+            if times > most { most = times }
+        }
+        w.key(part.name)
+        w.begin_object()
+        w.field_u64("events",part.notes.len())
+        w.field_u64("peak_gates",peak)
+        let range: Vec<i64> = [low,high]
+        w.field("range",range)
+        w.field("no_attacks",silent)
+        w.field_u64("velocities",velocities.len())
+        w.field_u64("distinct_bars",patterns.len())
+        w.field_u64("most_repeats",most)
+        w.end_object()
+    }
+    w.end_object()
+}
+
+priv fn max_amplitude(x: Stereo) -> f64 { x.l.abs().max(x.r.abs()).to_f64() }
+
+priv fn measure(mut w: std.json.Writer, name: str, x: Vec<Stereo>, looping: bool, ceiling: f64)
+    -> (u64,bool) fails { Invalid } {
+    let m = levels(x,looping)?
+    let n = x.len()
+    let peak: f64 = 0.0
+    let clips: u64 = 0
+    let longest: u64 = 0
+    let run: u64 = 0
+    let first: u64 = 0
+    let rms: Vec<f64> = []
+    let sum: f64 = 0.0
+    for i in 0..n {
+        let v = x[i]
+        peak = peak.max(max_amplitude(v))
+        if v.l.abs() >= 1.0 { clips += 1 }
+        if v.r.abs() >= 1.0 { clips += 1 }
+        sum += (v.l*v.l + v.r*v.r).to_f64()
+        if (i+1)%2205 == 0 {
+            let r = (sum/4410.0).sqrt()
+            sum = 0.0
+            if r < 0.001 {
+                if first == rms.len() { first += 1 }
+                run += 1
+                if run > longest { longest = run }
+            } else { run = 0 }
+            rms.push(r)
+        }
+    }
+    if looping && first+run > longest && first < rms.len() { longest = first+run }
+    rms.sort_by { a,b => if a < b { .Less } else if a > b { .Greater } else { .Equal } }
+    w.key(name)
+    w.begin_object()
+    w.field_u64("frames",n)
+    w.field_u64("rate",SR)
+    w.field_f64("lufs",milli(m.lufs))
+    w.field_f64("max400_lufs",milli(m.hot))
+    w.field_f64("max400_at_s",m.at.to_f64()/10.0)
+    w.field_f64("peak_db",milli(db(peak)))
+    w.field_f64("peak4_db",milli(m.peak4))
+    w.field_u64("clip_samples",clips)
+    w.field_u64("silence_ms",50*longest)
+    w.field_f64("swing_db",milli(db(quantile(rms,0.9))-db(quantile(rms,0.1))))
+    w.field("power_pct",spectrum(x))
+    let ok = clips == 0 && m.peak4 <= -3.95 && m.hot <= ceiling+0.05
+    if looping {
+        let seam = (x[0].l-x[n-1].l).abs().max((x[0].r-x[n-1].r).abs()).to_f64()
+        let near: Vec<f64> = []
+        for j in 1..8820 {
+            near.push((x[j].l-x[j-1].l).abs().to_f64())
+            near.push((x[j].r-x[j-1].r).abs().to_f64())
+            near.push((x[n-j].l-x[n-j-1].l).abs().to_f64())
+            near.push((x[n-j].r-x[n-j-1].r).abs().to_f64())
+        }
+        near.sort_by { a,b => if a < b { .Less } else if a > b { .Greater } else { .Equal } }
+        let boundary = quantile(near,0.999)
+        let flag = seam > (2.0*boundary).max(0.002)
+        w.field_f64("join_db",milli(db(seam)))
+        w.field_f64("local_step_db",milli(db(boundary)))
+        w.field_bool("join_flag",flag)
+        if flag { ok = false }
+    } else {
+        let tail: f64 = 0.0
+        for i in (n-882)..n { tail = tail.max(max_amplitude(x[i])) }
+        let start = db(max_amplitude(x[0]))
+        w.field_f64("start_db",milli(start))
+        w.field_f64("end_db",milli(db(max_amplitude(x[n-1]))))
+        w.field_f64("tail_db",milli(db(tail)))
+        if db(tail) > -55.0 || start > -55.0 { ok = false }
+    }
+    w.end_object()
+    (m.at,ok)
+}
+
+priv fn chapters(s: Score, x: Vec<Stereo>, mut w: std.json.Writer) fails { Invalid } {
+    w.key("sections")
+    w.begin_array()
+    for i in 0..s.sections.len() {
+        let bar = s.sections[i].bar
+        let next = if i+1 < s.sections.len() { s.sections[i+1].bar } else { s.bars+1 }
+        let a = (bar-1).to_f64()*s.beats
+        let b = (next-1).to_f64()*s.beats
+        let start = frames(a,s.bpm)
+        let end = frames(b,s.bpm)
+        if end <= start { fail Invalid { reason: "Empty section at bar $bar" } }
+        let count: u64 = 0
+        let parts: Vec<str> = []
+        for p in s.parts {
+            let was = count
+            for n in p.notes { if n.beat >= a && n.beat < b { count += 1 } }
+            if count > was { parts.push(p.name.clone()) }
+        }
+        parts.sort()
+        let sum: f64 = 0.0
+        for k in start..end { sum += (x[k].l*x[k].l+x[k].r*x[k].r).to_f64() }
+        w.begin_object()
+        w.field_u64("bar",bar)
+        w.field_str("title",s.sections[i].title)
+        w.field_u64("start_frame",start)
+        w.field_u64("end_frame",end)
+        w.field_f64("start_s",start.to_f64()/44100.0)
+        w.field_u64("notes",count)
+        w.field("parts",parts)
+        w.field_f64("rms_db",milli(db((sum/(2.0*(end-start).to_f64())).sqrt())))
+        w.end_object()
+    }
+    w.end_array()
+}
+
+priv fn ranking(s: Score, energy: Vec<Vec<f64>>, g: f64, hot: u64, mut w: std.json.Writer) {
+    let previous = ""
+    w.key("direct_rank_500ms")
+    w.begin_array()
+    let size = (s.total+22049)/22050
+    for i in 0..=size {
+        let a = if i == size { hot } else { i*5 }
+        let duration: u64 = if i == size { 4 } else { 5 }
+        let order: Vec<(u64,f64)> = []
+        for k in 0..s.parts.len() {
+            let sum: f64 = 0.0
+            if s.nes {
+                for note in s.parts[k].notes {
+                    let start = note.start/4410
+                    if start < a+duration && note.start+note.duration > a*4410 { sum += 1.0 }
+                }
+            } else {
+                for j in a..(a+duration) {
+                    if j < energy[k].len() { sum += energy[k][j]*g*g/duration.to_f64() }
+                }
+            }
+            order.push((k,sum))
+        }
+        order.sort_by { x,y => if x.1 > y.1 { .Less } else if x.1 < y.1 { .Greater } else { .Equal } }
+        if i == size {
+            w.end_array()
+            if s.nes { return }
+            w.key("direct_at_max400_dbfs")
+            w.begin_object()
+            for entry in order {
+                if entry.1 > 0.0000000001 { w.field_f64(s.parts[entry.0].name,milli(db(entry.1.sqrt()))) }
+            }
+            w.end_object()
+        } else {
+            let names: Vec<str> = []
+            for entry in order {
+                if entry.1 > (order[0].1*0.002).max(0.0000001) { names.push(s.parts[entry.0].name.clone()) }
+            }
+            let current = std.json.encode(names)
+            if current != previous {
+                w.begin_array()
+                w.f64(i.to_f64()/2.0)
+                w.value(names)
+                w.end_array()
+                previous = current
+            }
+        }
+    }
+}

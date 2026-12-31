@@ -1,0 +1,47 @@
+namespace music
+
+priv const SR: u64 = 44100
+priv const PI: f64 = 3.141592653589793
+priv const TAU: f64 = 6.283185307179586
+
+priv fn gain(db: f64) -> f64 { std.f64.pow(10.0, db / 20.0) }
+priv fn frames(beats: f64, bpm: f64) -> u64 {
+    (beats * 44100.0 * 60.0 / bpm).round_ties_even().to_u64()
+}
+
+@derive(Copy)
+pub struct Filter {
+    b0: f64, b1: f64, b2: f64, a1: f64, a2: f64,
+    z1: f64 = 0.0, z2: f64 = 0.0,
+}
+
+pub fn Filter.tick(mut f: Filter, x: f64) -> f64 {
+    let y = f.b0 * x + f.z1
+    f.z1 = (f.b1 * x - f.a1 * y) + f.z2
+    f.z2 = f.b2 * x - f.a2 * y
+    y
+}
+
+// Second-order Butterworth, prewarped at the cutoff.
+priv fn butter(hz: f64, high: bool) -> Filter {
+    let w = (PI * hz / 44100.0).tan()
+    let g = 1.0 / (1.0 + 1.4142135623730951 * w + w * w)
+    let b = if high { g } else { w * w * g }
+    Filter { b0: b, b1: if high { -2.0 * b } else { 2.0 * b }, b2: b,
+        a1: 2.0 * (w*w - 1.0) * g, a2: (1.0 - 1.4142135623730951*w + w*w)*g }
+}
+
+// K weighting used for whole-take calibration (32 kHz) and output (44.1 kHz).
+priv fn weighting(bank: bool) -> (Filter, Filter) {
+    if bank {
+        (Filter { b0: 1.5113213110197885, b1: -2.4657134435972035, b2: 1.0421171358466643,
+            a1: -1.5395728725402202, a2: 0.6272978758094697 },
+         Filter { b0: 0.9925802295471099, b1: -1.9851604590942198, b2: 0.9925802295471099,
+            a1: -1.985132830001248, a2: 0.9851880881871911 })
+    } else {
+        (Filter { b0: 1.5309095946396625, b1: -2.651169032402396, b2: 1.1691668584809876,
+            a1: -1.663750110244495, a2: 0.7126575309627482 },
+         Filter { b0: 0.994607809439911, b1: -1.989215618879822, b2: 0.994607809439911,
+            a1: -1.9892010416922554, a2: 0.9892301960673886 })
+    }
+}

@@ -1,5 +1,5 @@
 # Security
 
-This repository ships a static browser studio, a Python CLI skill, and CC0 music assets. It does not run a server and it does not need API keys.
+Game Music Composer reads scores and recorded samples from disk and writes audio, reports and a listening page to the output folder you choose. It runs offline. Use a fresh output folder to protect earlier renders.
 
-If you find a vulnerability in a GitHub Actions workflow, in how the studio loads local JSON, or in the Python CLI file handling, open a GitHub issue with reproduction steps. Do not attach secrets, private keys, or audio you do not have the right to share.
+Report a problem with the renderer, the listening page or a GitHub Actions workflow in a GitHub issue. Include the affected version, operating system and steps to reproduce the problem. Leave out secrets, private keys and recordings you cannot share.

@@ -1,0 +1,239 @@
+[
+ {
+  "file": "bow-8.wav",
+  "root": 34,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A%230_v1_rr1.wav",
+  "sha256": "bfed36e434e4f8a10abecf9ef8875a409ed32a698ab0faad7e253337c7bc6bf6",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "6af7bb139418f910404721ce5bd19535dd7dbaaf723863efce48521f23df0107"
+ },
+ {
+  "file": "bow-10.wav",
+  "root": 45,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav",
+  "sha256": "c1594db9e43851d429e34086cf16944b5a9f5e48d544d10ebd17a4f682d376e1",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "8da5a3aa224db4261f179e1a357ce0b1661395805533c8fb5c55b7a334fca26d"
+ },
+ {
+  "file": "bow-12.wav",
+  "root": 56,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G%232_v1_rr1.wav",
+  "sha256": "ddde6da7902a3b00d5086bce6604ce1c4b6b6a45e81cff8ea2225420ab3d397d",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "822eb01e632833cf5991e80a74b5879cc6539c06fb2b5abf2ed3788c866fdb6c"
+ },
+ {
+  "file": "fiddle-14.wav",
+  "root": 55,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G2_v1.wav",
+  "sha256": "feb96c5064fbef43087c495d61a9cab9f70ff1be5b22905147c1f86d5f89547c",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "8672dd0c95e7014cdc6d92da84faee57a970d8d1393d89a4f2ac797e73113943"
+ },
+ {
+  "file": "fiddle-16.wav",
+  "root": 59,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B2_v1.wav",
+  "sha256": "1a873970a86da78ed8c9aa068303958496c34eee6fa94fcab39d499dbdfb7826",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "24d5106987d68a245f5d101ed7dafdaa76e7bcf3a460663e5c9617b663a02dba"
+ },
+ {
+  "file": "fiddle-18.wav",
+  "root": 72,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_C4_v1.wav",
+  "sha256": "c07edd5b2119fa1da2207aba996961b50dd616f69bbcf2300ab271bc6c16239f",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "b2109c760ea48daf20af3ba0cad122e9b5d00971959a881d05a9979d3aa28268"
+ },
+ {
+  "file": "fiddle-20.wav",
+  "root": 83,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B4_v1.wav",
+  "sha256": "ec4cea41ac77f251bf5f4158fe9cbeeae13755e3785106e505808de18fdddc0d",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "99ea1c9ccc651728e751aa1456c118528c6a98d2ac95a04390b254b35bcc892c"
+ },
+ {
+  "file": "trem-23.wav",
+  "root": 55,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Trem/VlnEns_Trem_G2_v2.wav",
+  "sha256": "12ad1792a6a60015e8b223e527bed575607b3b6370934d6fc35912d8396f6c3f",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "ff0794cc164bc27c79d3102a19d5b532253f14ffa530b6d982e558939dfbf710"
+ },
+ {
+  "file": "trem-25.wav",
+  "root": 59,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Trem/VlnEns_Trem_B2_v2.wav",
+  "sha256": "b3c06c8d2e40fdce1843453b18f42d37d0ad376b1d60c649bc89fe313f9cf452",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "9f23156248655261fc131960013a76abc6a65bdebdade33a09b837faffe56f92"
+ },
+ {
+  "file": "trem-27.wav",
+  "root": 72,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Trem/VlnEns_Trem_C4_v2.wav",
+  "sha256": "fb63b02651cf1f08c103f192e6c4783a6c469c4ed953d069949e9b0fe92bd9f0",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "e95d12bf6a51e9b4b1b2bdb8f2e2db2459029c277cfe362771b83c82fc8990d7"
+ },
+ {
+  "file": "trem-29.wav",
+  "root": 83,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Trem/VlnEns_Trem_B4_v2.wav",
+  "sha256": "0be5eecaf793395eba23acb8926a2e3568d6d2cac2f2cc8f7ae59a3833c46b74",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "3806776537b3a61ae06b61f9e6969558799abf466d516e950058b7a04047dfbd"
+ },
+ {
+  "file": "brass-49.wav",
+  "root": 57,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav",
+  "sha256": "6c331fb59ab6668e4f77ce59c19445fc52d1082f376df853c9282ed518205a5f",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "3343e6cc93d50ab7cc28edf642575017b6fb5f50f2832164cb6fc38756cd98b2"
+ },
+ {
+  "file": "brass-51.wav",
+  "root": 67,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav",
+  "sha256": "e916631d4ef5c7d2afa356b76cb0d3a18ba2702d1229535edf4fb6d73c2e521c",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "35ddc21a2615951dab7b4e2dcb46b72c101e5cc89726ab793207afd7d47c2e9b"
+ },
+ {
+  "file": "brass-53.wav",
+  "root": 81,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav",
+  "sha256": "0cd9d6d4dedadc6bfb9625045e632f84f6cd7b2a005f72b7efd198e5b0571172",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "9b6cc10dcade22833be7165c8f67d9e2ac36cddda8b8b6d54825d0623093fcf1"
+ },
+ {
+  "file": "upright-79.wav",
+  "root": 36,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C2_pp_RR1.wav",
+  "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "deb1b753951992fbf1522acac01f77d8928ea53f40093128b7e672dd8b47e9f4"
+ },
+ {
+  "file": "upright-80.wav",
+  "root": 36,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C2_f_RR1.wav",
+  "sha256": "03cb58c95040d16a4b5b8cb018372e55f80ca1e44c122df165af1cdf524a6e59",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "07327c6a19944aafa4c9637ba073a9be04f8e839ab97f083ca5b5b8e1979255e"
+ },
+ {
+  "file": "upright-82.wav",
+  "root": 48,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C3_pp_RR1.wav",
+  "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "3441b083bbb68e9411e03a50233642c1f86c34ff84226ffdd5961e1b37ac40bc"
+ },
+ {
+  "file": "upright-84.wav",
+  "root": 48,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C3_f_RR1.wav",
+  "sha256": "385249d5d2e5c2696cc29d0bc2f35f072ad88939545bc3b38793be98a324a7af",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "503854a500af321aada5d8345aebbb00ac37eab7bb8765d80ba7a333731c1388"
+ },
+ {
+  "file": "upright-86.wav",
+  "root": 60,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C4_pp_RR1.wav",
+  "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "3b0fdb20f88b9c39d29374c79ea1160f055eab0a52f81367a70589ca47225036"
+ },
+ {
+  "file": "upright-88.wav",
+  "root": 60,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C4_f_RR1.wav",
+  "sha256": "c804b8af3109aee316a8e0551ed66e2fdc7861369aebafaa9b872f104f11b8fd",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "2ecdd996f55a6b83f73bc0f0b3bdf0ad7784e8abd809c63700303adcd33558e3"
+ },
+ {
+  "file": "upright-90.wav",
+  "root": 72,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C5_pp_RR1.wav",
+  "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "a23429cecf7517215a564f9fc5b1c90f8d072f4bd4eef1dfd1fb4ad1caadc4cd"
+ },
+ {
+  "file": "upright-92.wav",
+  "root": 72,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C5_f_RR1.wav",
+  "sha256": "ee5a4568c4be267904908fc7e67ddf284980a8025667d0aee09f3ef39ce8efb6",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "f83442dd8b8fd88e4715572924c51c0d0982a1772c33b4d6802b2d7bcd807890"
+ },
+ {
+  "file": "upright-94.wav",
+  "root": 84,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C6_pp_RR1.wav",
+  "sha256": "d5c574169167c0a3186bda3a3c721073c4b5435d58357285182e09e18f957ea8",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "wav": "d74efe12e353b12d4a72c50eb7e2ba451d29b9231e8bff8ab3c935d093335ffe"
+ },
+ {
+  "file": "harp-99.wav",
+  "root": 35,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B1_mf.wav",
+  "sha256": "284034807efbb429cb63f6fb744834b18e6281a4914e6460de0a5818b5d0d0e6",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "listed_root": 47,
+  "wav": "5554a215b4f41b2cc4a506811ec5efbdbf1576df1def945422344c6b83162476"
+ },
+ {
+  "file": "harp-100.wav",
+  "root": 48,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C3_mf.wav",
+  "sha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "listed_root": 60,
+  "wav": "19b8c056c98fa16294e198c1d611c66d9a7688effd795ffce09a0816935fc601"
+ },
+ {
+  "file": "harp-101.wav",
+  "root": 59,
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B3_mf.wav",
+  "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4",
+  "license": "CC0-1.0",
+  "length": 4.5,
+  "listed_root": 71,
+  "wav": "68476081d77e248df65a6bdb1a86e3ce1ec8a0d6628317018f9c0a7476dc65df"
+ }
+]

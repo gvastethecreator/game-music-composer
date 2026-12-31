@@ -1,0 +1,92 @@
+namespace music
+
+priv struct Patch {
+    attack: f64 = 0.006, release: f64 = 0.10, decay: f64 = 0.32, sustain: f64 = 0.64,
+    cents: f64 = 0.0, swelling: f64 = 0.0, cut: f64 = 14000.0,
+    ratio: f64 = 2.0,
+    index: f64 = 1.6,
+    fall: f64 = 0.16,
+    hold: f64 = 0.08,
+    second: f64 = 0.0,
+    vibrato: f64 = 0.0,
+    delay: f64 = 0.22,
+    grit: f64 = 0.16,
+    seed: u64 = 0,
+    duty: f64 = 0.25,
+    drop: f64 = 0.45,
+    vib: f64 = 0.0,
+    wait: u64 = 9,
+    sweep: i64 = 0,
+    kick: bool = false,
+    arp: Vec<i64> = [0], change: Vec<f64> = [],
+}
+
+priv fn patch(p: std.json.Cursor, base: Patch) -> Patch fails { std.json.Bad } {
+    Patch {
+        attack: p.f64_or("attack", base.attack)?, release: p.f64_or("release", base.release)?,
+        decay: p.f64_or("decay", base.decay)?, sustain: p.f64_or("sustain", base.sustain)?,
+        cents: p.f64_or("cents", base.cents)?, swelling: p.f64_or("swelling", base.swelling)?,
+        cut: p.f64_or("cut", base.cut)?,
+        ratio: p.f64_or("ratio", base.ratio)?,
+        index: p.f64_or("index", base.index)?,
+        fall: p.f64_or("fall", base.fall)?,
+        hold: p.f64_or("hold", base.hold)?,
+        second: p.f64_or("second", base.second)?,
+        vibrato: p.f64_or("vibrato", base.vibrato)?,
+        delay: p.f64_or("delay", base.delay)?,
+        grit: p.f64_or("grit", base.grit)?,
+        seed: p.u64_or("seed", base.seed)?,
+        duty: p.f64_or("duty", base.duty)?,
+        drop: p.f64_or("drop", base.drop)?,
+        vib: p.f64_or("vib", base.vib)?,
+        wait: p.u64_or("wait", base.wait)?,
+        sweep: p.i64_or("sweep", base.sweep)?,
+        kick: p.bool_or("kick", base.kick)?,
+        arp: if p.opt_field("arp")? is .Some(a) { a.decode<Vec<i64>>()? } else { base.arp.clone() },
+        change: if p.opt_field("change")? is .Some(c) { c.decode<Vec<f64>>()? } else { base.change.clone() },
+    }
+}
+
+priv fn sample(take: Take, pitch: i64, p: Patch, n: u64) -> Vec<f64> fails { Invalid } {
+    let ratio = ((pitch.to_f64() - take.root.to_f64() + p.cents/100.0) / 12.0).exp2()
+    if (n-1).to_f64() / 44100.0 * 32000.0 * ratio > (take.pcm.len()-1).to_f64() {
+        fail Invalid { reason: "${take.source} $pitch exceeds recording. Shorten the gate or release." }
+    }
+    let voice = Vec.with_capacity<f64>(n)
+    for i in 0..n {
+        let x = i.to_f64() / 44100.0 * 32000.0 * ratio
+        let j = x.to_u64()
+        let y = take.pcm[j]
+        let z = if j+1 < take.pcm.len() { take.pcm[j+1] } else { y }
+        voice.push(y + (z - y) * (x - j.to_f64()))
+    }
+    voice
+}
+
+priv fn synth(takes: Vec<Take>, source: str, pitch: i64, vel: u64, duration: u64, p: Patch)
+    -> Vec<f32> fails { Invalid } {
+    if p.fall <= 0.0 || p.attack <= 0.0 || p.release <= 0.0 || p.decay <= 0.0 || p.sustain < 0.0
+        || p.sustain > 1.0 || p.cut <= 0.0 || p.cut >= 22050.0 || duration == 0 {
+        fail Invalid { reason: "Check envelope, gate and cutoff" }
+    }
+    let n = duration + (p.release * 44100.0).round_ties_even().to_u64()
+    let dry = match source {
+        "sine" | "triangle" | "fm" | "veil" | "drum" | "metal" | "wind" => oscillator(source, pitch, vel, p, n),
+        _ => sample(takes[select_take(takes, source, pitch, vel)?], pitch, p, n)?,
+    }
+    let lp = butter(p.cut, false)
+    let gate = duration.to_f64() / 44100.0
+    let velocity = (vel.to_f64() / 100.0).pow(1.34)
+    let voice = Vec.with_capacity<f32>(n)
+    for i in 0..n {
+        let t = i.to_f64() / 44100.0
+        let u = t.min(gate)
+        let head = (u/p.attack).min(1.0).pow(0.78)
+        let body = p.sustain + (1.0 - p.sustain) * (-(u - p.attack).max(0.0) / p.decay).exp()
+        let tail = (1.0 - (t - gate).max(0.0) / p.release).max(0.0)
+        let arc = 1.0 + p.swelling * (PI * u / gate).sin()
+        let x = dry[i] * head * body * (tail*tail) * arc * velocity
+        voice.push((if p.cut < 14000.0 { lp.tick(x) } else { x }).to_f32())
+    }
+    voice
+}

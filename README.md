@@ -1,36 +1,26 @@
 # Game Music Composer
 
-Write inspectable instrumental game music, then hear it in a browser studio.
+Write an editable JSON score and render it offline with Blood. The same renderer handles songs, ambient pieces, seamless loops, synchronized layers and NES cues.
 
-Composer Studio is a static playground. **Create** writes and plays new songs with a synthesis engine (32 styles, ten tracks, arpeggiator, mixer and effects). **Studio** holds 240 catalog cues with a piano roll, live soundbanks and a generation recipe you can export. The installed skill is a Python CLI that composes, reviews, writes MIDI, and renders audio; its `create` command runs the same synthesis engine through Node.js. No server or API key is required.
+## Get started
 
-## Quick start
+1. Install [Blood 0.0.28 and the native build tools for your platform](game-music-composer/references/score.md#writing-a-score).
+2. Give your agent the [skill directory](game-music-composer/) with its recordings and references intact. To work by hand, copy the [two-layer example](game-music-composer/references/score.md#a-playable-sketch) into a new project as `score.json`.
+3. Build and run from `game-music-composer/scripts`. Use absolute paths and a new output folder for each revision.
 
-Play the studio in the browser:
-
-- Live: [Composer Studio on GitHub Pages](https://gvastethecreator.github.io/game-music-composer/)
-- Local:
-
-```bash
-python -m http.server 8000 --directory game-music-composer-showcase
+```sh
+blood build --offline --release --opt 1 -o /path/to/project/music
+/path/to/project/music /path/to/project/score.json /path/to/project/take-01
 ```
 
-Open `http://localhost:8000`.
+On Windows, follow the [PowerShell instructions](game-music-composer/references/score.md#writing-a-score). Reuse the executable when you revise the score.
 
-Use the installed skill from `game-music-composer/`:
+Open `listen.html` beside `mix.wav` and press Play. The output includes the score, measured levels and loop checks in `checks.json`, plus a WAV per layer for layered cues. NES cues also include `loop.vgm`.
 
-```bash
-python scripts/neospc.py doctor --strict
-```
+## References
 
-## Documentation
-
-- [Composer Studio guide](game-music-composer-showcase/README.md)
-- [Playground and GitHub Pages](docs/playground.md)
-- [Installed skill](game-music-composer/SKILL.md)
-
-## Status
-
-- Symbolic score review is diagnostic. Human listening is still pending.
-- Native render cache and MIDI channel wrap remain known engine limits.
-- License: [CC0-1.0](LICENSE)
+- [Compose and revise a cue](game-music-composer/SKILL.md)
+- [Arrange a longer piece](game-music-composer/references/form.md)
+- [Choose instruments](game-music-composer/references/sound.md)
+- [Work within NES channel limits](game-music-composer/references/nes.md)
+- [Recording credits](game-music-composer/references/sources.md) and [CC0 license](LICENSE)

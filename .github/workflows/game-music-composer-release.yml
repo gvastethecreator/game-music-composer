@@ -1,34 +1,44 @@
-name: Game Music Composer release gates
+name: Game Music Composer
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    name: ${{ matrix.os }} · Python ${{ matrix.python }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ['3.12']
-    defaults:
-      run:
-        working-directory: game-music-composer
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
-          python-version: ${{ matrix.python }}
-      - name: Strict doctor
-        run: python scripts/neospc.py doctor --strict
-      - name: Unit suite
-        run: python -m unittest discover -s scripts/tests -v
-      - name: Package and relocated smoke
-        run: python scripts/package_skill.py --output ../.scratch/release/game-music-composer.zip --smoke
-      - name: Runtime boundary, manifest and clean tree
-        run: python scripts/release_gate.py --check-tree
+          persist-credentials: false
+      - name: Check the standalone Director lab
+        run: |
+          python3 -B -m unittest discover -s tests -p 'test_*.py'
+          node --test tests/test_director.cjs
+      - name: Unpack the verified Blood toolchain
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error -o blood.tar.gz \
+            https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-linux-x86_64.tar.gz
+          echo '6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b  blood.tar.gz' | sha256sum -c -
+          mkdir toolchain
+          tar -xzf blood.tar.gz -C toolchain
+          chmod +x toolchain/blood
+          echo "$RUNNER_TEMP/toolchain" >> "$GITHUB_PATH"
+      - name: Render the documented example from the standalone package
+        run: |
+          mkdir "$RUNNER_TEMP/skill"
+          git archive HEAD:game-music-composer | tar -x -C "$RUNNER_TEMP/skill"
+          cd "$RUNNER_TEMP/skill/scripts"
+          blood test --engine vm
+          blood build --offline --release --opt 1 -o "$RUNNER_TEMP/music"
+          sed -n '/^```json$/,/^```$/{ /^```/!p; }' ../references/score.md > "$RUNNER_TEMP/score.json"
+          "$RUNNER_TEMP/music" "$RUNNER_TEMP/score.json" "$RUNNER_TEMP/take"
+          cd "$RUNNER_TEMP/take"
+          cmp ../score.json score.json
+          for file in mix.wav air.wav footsteps.wav listen.html; do test -s "$file"; done
+          jq -e '.audio.mix.frames == 264600 and .audio.mix.clip_samples == 0 and .sum_error_db <= -110' checks.json

@@ -1,0 +1,192 @@
+namespace music
+
+priv struct Note {
+    beat: f64, start: u64, frame: i64, duration: u64, pitch: i64, vel: u64, patch: Patch,
+}
+priv struct Part {
+    name: str, source: str, layer: str, db: f64, pan: f64, send: f64, echo: f64,
+    voices: u64, low: i64, high: i64, patch: Patch, notes: Vec<Note> = [],
+    ride: Vec<(u64,f64)> = [],
+}
+priv struct Chapter { bar: u64, title: str }
+priv struct Score {
+    title: str, bpm: f64, bars: u64, beats: f64, total: u64, mode: str, room: f64, nes: bool,
+    layers: Vec<str>, sections: Vec<Chapter> = [], parts: Vec<Part> = [],
+}
+
+priv fn index_of(parts: Vec<Part>, name: str) -> u64 fails { Invalid } {
+    for i in 0..parts.len() { if parts[i].name == name { return i } }
+    fail Invalid { reason: "Unknown part $name" }
+}
+
+priv fn span_of(source: str, nes: bool) -> (i64,i64) fails { Invalid } {
+    if nes {
+        if source == "p1" || source == "p2" || source == "tri" || source == "noise" { return (0,127) }
+        fail Invalid { reason: "Invalid NES channel $source" }
+    }
+    match source {
+        "upright" => (31,89), "bow" => (29,60), "fiddle" | "trem" => (55,88),
+        "harp" => (32,65), "brass" => (54,84), "fm" => (24,93), "sine" => (21,103),
+        "triangle" => (24,96), "drum" => (28,74), "metal" => (38,94),
+        "veil" => (29,83), "wind" => (31,74),
+        _ => fail Invalid { reason: "Unknown source $source" },
+    }
+}
+
+priv fn read_patch(c: std.json.Cursor, src: str, base: Patch) -> Patch
+    fails { Invalid, std.json.Bad, std.Malformed } {
+    let p = c.opt_field("patch")? ?? std.json.Cursor.new("{}")
+    let keys = p
+    while keys.next_field()? is .Some(field) {
+        let k = std.text.from_utf8_slice(field.key_raw)?
+        let ok = match src {
+            "p1" | "p2" => k == "duty" || k == "change" || k == "arp" || k == "vib" || k == "wait" || k == "drop",
+            "noise" => k == "sweep" || k == "drop",
+            "tri" => k == "kick",
+            _ => match k {
+                "attack" | "release" | "decay" | "sustain" | "cut" | "swelling" | "cents" |
+                "ratio" | "index" | "fall" | "hold" | "second" | "vibrato" | "delay" | "grit" | "seed" => true,
+                _ => false,
+            },
+        }
+        if !ok { fail Invalid { reason: "Unknown $src patch field $k" } }
+    }
+    patch(p, base)?
+}
+
+priv fn parse_part(s: Score, name: str, c: std.json.Cursor) -> Part
+    fails { Invalid, std.json.Bad, std.Malformed } {
+    let source = c.field("source")?.as_str()?
+    let (bottom,top) = span_of(source, s.nes)?
+    let low = bottom
+    let high = top
+    if c.opt_field("span")? is .Some(span) {
+        low = pitch_of(span.index(0)?)?
+        high = pitch_of(span.index(1)?)?
+    }
+    let layer = c.str_or("layer", s.layers[0])?
+    let db = c.f64_or("db", 0.0)?
+    let pan = c.f64_or("pan", 0.0)?
+    let send = c.f64_or("send", if s.nes { 0.0 } else { 0.1 })?
+    let echo = c.f64_or("echo", 0.0)?
+    let voices = c.u64_or("voices", 1)?
+    if !s.layers.contains(layer) || pan.abs() > 1.0 || voices < 1 || low < bottom || high > top || low > high {
+        fail Invalid { reason: "Invalid layer, pan, voices or range for $name ($bottom to $top)" }
+    }
+    if s.nes && (voices != 1 || db != 0.0 || pan != 0.0 || send != 0.0 || echo != 0.0) {
+        fail Invalid { reason: "NES routing is fixed mono" }
+    }
+    for old in s.parts {
+        if old.name == name || (s.nes && old.source == source) { fail Invalid { reason: "Duplicate part or channel $name" } }
+    }
+    let settings = read_patch(c, source, Patch {})?
+    Part { name: name.clone(), source, low, high, layer, db, pan, send, echo, voices, patch: settings }
+}
+
+priv fn put(mut s: Score, part: u64, beat: f64, pitch: i64, length: f64, vel: u64, c: std.json.Cursor)
+    fails { Invalid, std.json.Bad, std.Malformed } {
+    let name = s.parts[part].name.clone()
+    let end = s.bars.to_f64()*s.beats
+    if beat < 0.0 || beat >= end || length <= 0.0 || length > end || vel < 1 || vel > 127
+        || pitch < s.parts[part].low || pitch > s.parts[part].high {
+        fail Invalid { reason: "Check $name at beat $beat, pitch $pitch and velocity $vel" }
+    }
+    let duration = frames(length,s.bpm)
+    let frame = frames(beat,s.bpm).to_i64() + (c.f64_or("ms",0.0)?*0.001*44100.0).round_ties_even().to_i64()
+    let n = s.total.to_i64()
+    if duration < 1 || (s.mode != "loop" && (frame < 0 || frame+duration.to_i64() > n)) {
+        fail Invalid { reason: "Gate outside timeline in $name at beat $beat" }
+    }
+    let start = (((frame % n)+n)%n).to_u64()
+    let settings = read_patch(c, s.parts[part].source, s.parts[part].patch)?
+    s.parts[part].notes.push(Note { beat, start, frame, duration, pitch, vel, patch: settings })
+}
+
+priv fn valid_id(name: str) -> bool {
+    if name.is_empty() || name == "mix" || name.byte(0) < 'a' || name.byte(0) > 'z' { return false }
+    for i in 0..name.len() {
+        let c = name.byte(i)
+        if !(c >= 'a' && c <= 'z') && !(c >= '0' && c <= '9') && c != '-' && c != '_' { return false }
+    }
+    true
+}
+
+priv fn read_score(text: str) -> Score fails { Invalid, std.json.Bad, std.Malformed } {
+    let c = std.json.Cursor.new(text)
+    let title = c.field("title")?.as_str()?
+    let bpm = c.field("bpm")?.as_f64()?
+    let beats = c.f64_or("beats",4.0)?
+    let bars = c.field("bars")?.as_u64()?
+    let mode = c.str_or("mode","loop")?
+    let nes = c.bool_or("nes",false)?
+    let room = c.f64_or("room",0.72)?
+    let layers: Vec<str> = if c.opt_field("layers")? is .Some(l) { l.decode<Vec<str>>()? } else { ["base"] }
+    if beats <= 0.0 || bpm <= 0.0 || bars < 1 || layers.is_empty() || room < 0.1 || room > 4.0
+        || (nes && (mode != "loop" || layers.len() != 1)) || (mode != "loop" && mode != "song" && mode != "ambient") {
+        fail Invalid { reason: "Check meter, mode, room, layers and tempo. NES needs one loop bus." }
+    }
+    let total = frames(bars.to_f64()*beats,bpm)
+    if total < 17640 || total > 715827876 { fail Invalid { reason: "Need 400 ms or more within the WAV size limit" } }
+    for i in 0..layers.len() {
+        if !valid_id(layers[i]) { fail Invalid { reason: "Use lower-case layer IDs other than mix" } }
+        for j in 0..i { if layers[i] == layers[j] { fail Invalid { reason: "Repeated layer" } } }
+    }
+    let s = Score { title, bpm, bars, beats, total, mode, nes, room, layers }
+    if c.opt_field("sections")? is .Some(items) {
+        let sections = items
+        while sections.next_field()? is .Some(f) {
+            let bar = std.text.parse_u64(std.text.from_utf8_slice(f.key_raw)?) ?? 0
+            let label = f.value.as_str()?
+            if bar == 0 || bar > bars || label.trim().is_empty() { fail Invalid { reason: "Invalid section at bar $bar" } }
+            s.sections.push(Chapter { bar, title: label })
+        }
+        s.sections.sort_by { a,b => if a.bar < b.bar { .Less } else if a.bar > b.bar { .Greater } else { .Equal } }
+        if s.sections.is_empty() || s.sections[0].bar != 1 { fail Invalid { reason: "Begin the first section at bar 1" } }
+    } else {
+        s.sections.push(Chapter { bar: 1, title: s.title.clone() })
+    }
+    let parts = c.field("parts")?
+    while parts.next_field()? is .Some(f) {
+        let p = parse_part(s, std.text.from_utf8_slice(f.key_raw)?, f.value)?
+        s.parts.push(p)
+    }
+    if c.opt_field("rides")? is .Some(items) {
+        let rides = items
+        while rides.next_field()? is .Some(f) {
+            let k = index_of(s.parts, std.text.from_utf8_slice(f.key_raw)?)?
+            let points = f.value
+            let last: f64 = -1.0
+            while points.next_elem()? is .Some(point) {
+                let beat = point.index(0)?.as_f64()?
+                if nes || beat < 0.0 || beat <= last || beat > beats*bars.to_f64() { fail Invalid { reason: "Invalid gain curve" } }
+                s.parts[k].ride.push((frames(beat,bpm),point.index(1)?.as_f64()?))
+                last = beat
+            }
+            let curve = s.parts[k].ride
+            if curve.is_empty() || (s.mode == "loop" && curve[0].1 != curve[curve.len()-1].1) {
+                fail Invalid { reason: "Check gain endpoints" }
+            }
+        }
+    }
+    if c.opt_field("notes")? is .Some(items) {
+        let notes = items
+        while notes.next_elem()? is .Some(note) {
+            let k = index_of(s.parts,note.field("part")?.as_str()?)?
+            put(mut s,k,note.field("beat")?.as_f64()?,pitch_of(note.field("pitch")?)?,
+                note.field("length")?.as_f64()?,note.u64_or("vel",80)?,note)?
+        }
+    }
+    if c.opt_field("lines")? is .Some(items) {
+        let lines = items
+        while lines.next_elem()? is .Some(line) { phrase(mut s,line)? }
+    }
+    for layer in s.layers {
+        let found = false
+        for part in s.parts {
+            if part.notes.is_empty() { fail Invalid { reason: "Empty part ${part.name}" } }
+            if part.layer == layer { found = true }
+        }
+        if !found { fail Invalid { reason: "Empty layer $layer" } }
+    }
+    s
+}

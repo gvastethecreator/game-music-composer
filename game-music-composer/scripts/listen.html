@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen</title>
+<style>
+body{background:#111;color:#eee;font:16px/1.55 system-ui;margin:8vh auto;max-width:52rem;padding:0 20px}
+h1{line-height:1.1}p{color:#bbb}footer{margin-top:32px}
+#language{background:none;color:#ccc;font:inherit;font-size:14px;border:0;padding:0;cursor:pointer;text-decoration:underline}
+#language:focus-visible{outline:3px solid #bc7833;outline-offset:4px}
+.listen{display:grid;gap:12px;margin:16px 0 20px;font-size:14px;min-width:0;font-variant-numeric:tabular-nums;color:var(--gx-fg,#eee)}
+.listen .transport,.listen .moment,.listen .chapters,.listen label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.listen button{font:inherit;color:inherit;background:var(--gx-raised,#2a2a2a);border:none;cursor:pointer;padding:9px 12px;min-height:38px;border-radius:8px;text-align:left}
+.listen button:hover{background:color-mix(in srgb,currentColor 13%,var(--gx-raised,#292929))}
+.listen button:focus-visible,.listen input:focus-visible{outline:3px solid #bc7833;outline-offset:3px}
+.listen .play{background:var(--gx-fg,#eee);color:var(--gx-bg,#111);font-weight:660;min-width:8em;text-align:center}
+.listen .play:hover{opacity:.88;background:var(--gx-fg,#eee)}
+.listen input{accent-color:var(--gx-fg,#eee);cursor:pointer;margin:0;min-height:24px;min-width:0}
+.listen .position{width:100%}
+.listen label{margin-inline-start:auto;gap:7px}
+.listen .volume{width:104px}
+.listen label .value{width:3em;text-align:right}
+.listen .chapters{gap:6px}
+.listen .chapters button{font-size:13px;line-height:1.4;min-height:36px}
+.listen .chapters button span{font-weight:660;margin-right:4px}
+.listen .moment,.listen time,.listen label,.listen output{color:var(--gx-muted,#bcbcbc);font-size:13.5px}
+.listen .moment{justify-content:space-between}
+.listen .mark{background:transparent;color:var(--gx-fg,#eee);text-decoration:underline;text-underline-offset:4px;padding-inline:2px}
+.listen output{font-weight:600;user-select:text}
+.listen output:empty{display:none}
+@media(max-width:520px){.listen label{width:100%;margin:0}.listen .volume{flex:1}.listen .who{width:100%}.listen .moment{gap:3px}.listen .transport{justify-content:space-between}}
+
+</style>
+<main><h1></h1><p id="meta"></p>
+<div class="listen" role="group" aria-labelledby="meta">
+<div class="transport"><button class="play" type="button">Play</button><time></time>
+<label><span id="vol"></span> <input class="volume" type="range" min="0" max="100" value="22"><span class="value">22%</span></label></div>
+<input type="range" class="position" min="0" step="0.05" value="0">
+<div class="chapters"></div>
+<div class="moment"><span class="who"></span><button type="button" class="mark"></button></div>
+<output role="status"></output></div></main>
+<footer><button id="language" type="button"></button></footer>
+<script>
+const score = /*SCORE*/;
+const q = s => document.querySelector(s);
+let es = navigator.language.startsWith('es'), translatePlayer;
+try { es = (localStorage.getItem('music-lang') || navigator.language).startsWith('es') } catch {}
+document.title = q('h1').textContent = score.title;
+q('.listen').dataset.duration = q('.position').max = score.duration;
+for (const section of score.sections.concat([{start_s:score.duration-Math.min(5,score.duration/4),title:''}])) {
+  const t=section.start_s, b=document.createElement('button');
+  b.type='button'; b.dataset.at=t;
+  const time = document.createElement('span');
+  time.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  b.append(time,document.createTextNode(section.title));
+  q('.chapters').append(b);
+}
+function translate(){
+  document.documentElement.lang=es?'es':'en';
+  q('#language').textContent=es?'English':'Español';
+  q('#language').lang=es?'en':'es';
+  q('#meta').textContent=(score.loop?(es?'En bucle':'Loop'):(es?'Una vez':'Plays once'))+' · '+score.bpm+' BPM';
+  q('#vol').textContent=es?'Volumen':'Volume';
+  q('.mark').textContent=es?'Marcar instante':'Mark time';
+  q('.position').setAttribute('aria-label', es?'Posición':'Position');
+  q('.chapters').lastChild.lastChild.textContent=score.loop?(es?'Vuelta':'Loop point'):(es?'Final':'Ending');
+  if (translatePlayer) translatePlayer();
+}
+q('#language').onclick=()=>{es=!es;try{localStorage.setItem('music-lang',es?'es':'en')}catch{}translate()};
+// One active recording. Seeking previews the position until the user commits.
+(() => {
+  let playing, volume = .22;
+  const clocks = [];
+  const time = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  function local(file, loop, finish) {
+    const audio=new Audio(file);
+    audio.loop=loop;
+    audio.preload='metadata';
+    audio.onended=finish;
+    let step;
+    function fade(value, ms, after) {
+      clearInterval(step);
+      const from=audio.volume, start=performance.now();
+      step=setInterval(()=>{
+        const amount=Math.min(1,(performance.now()-start)/ms);
+        audio.volume=Math.min(1,Math.max(0,from+(value-from)*amount));
+        if(amount===1){ clearInterval(step); if(after) after(); }
+      },10);
+    }
+    return {
+      async start(offset) {
+        clearInterval(step);
+        audio.volume=0;
+        audio.currentTime=offset;
+        await audio.play();
+        fade(volume,400);
+      },
+      stop(){fade(0,35,()=>audio.pause());},
+      position(){return audio.currentTime;},
+      level(v){fade(v,40);}
+    };
+  }
+  for (const box of document.querySelectorAll('.listen')) {
+    const q=s=>box.querySelector(s), d=box.dataset, duration=Number(d.duration);
+    const loop=score.loop, events=score.rank;
+    const play=q('.play'), pos=q('.position'), vol=q('.volume'), status=q('output');
+    const rest=()=>es?'Reproducir':'Play';
+    let offset=0, drag=false, active=false, token=0, frame;
+    const voices=t=>{
+      const row=events.findLast(row=>row[0]<=t);
+      return row && row[1].length ? row[1].join(' · ') : (es?'Sin nota directa':'No direct note');
+    };
+    function paint(t){
+      pos.value=t;
+      pos.setAttribute('aria-valuetext',time(t));
+      q('time').textContent=time(t)+' / '+time(duration);
+      q('.who').textContent=voices(t);
+    }
+    function finish(){
+      ++token;
+      cancelAnimationFrame(frame);
+      if(playing===controller) playing=null;
+      active=drag=false;
+      offset=0;
+      play.textContent=rest();
+      paint(0);
+    }
+    const track=local('mix.wav',loop,finish);
+    function tick(){
+      if(!active) return;
+      if(!drag) paint(track.position());
+      frame=requestAnimationFrame(tick);
+    }
+    function pause(){
+      if(playing!==controller) return;
+      ++token;
+      cancelAnimationFrame(frame);
+      if(active) offset=track.position();
+      track.stop();
+      active=drag=false;
+      playing=null;
+      play.textContent=rest();
+      paint(offset);
+    }
+    const controller={pause};
+    async function start(){
+      if(playing) playing.pause();
+      playing=controller;
+      const current=++token;
+      play.textContent=es?'Cargando…':'Loading…';
+      if(offset>=duration-.001) offset=0;
+      try{
+        await track.start(offset,volume);
+        if(current!==token) return;
+        active=true;
+        play.textContent=es?'Pausar':'Pause';
+        tick();
+      }catch(err){
+        if(current!==token) return;
+        pause();
+        status.textContent=es?'No se pudo abrir el audio. Probá otra vez.':'Audio unavailable. Try again.';
+        console.error(err);
+      }
+    }
+    function jump(t){
+      const resume=playing===controller;
+      if(resume) pause();
+      offset=t;
+      drag=false;
+      paint(t);
+      if(resume) start();
+    }
+    clocks.push(v=>{vol.value=v; q('.value').textContent=v+'%';});
+    vol.oninput=()=>{
+      volume=Number(vol.value)/100;
+      for(const refresh of clocks) refresh(vol.value);
+      if(playing) playing.level(volume);
+    };
+    controller.level=v=>track.level(v);
+    play.onclick=()=>playing===controller?pause():start();
+    pos.oninput=()=>{drag=true;paint(Number(pos.value));};
+    pos.onchange=()=>jump(Number(pos.value));
+    pos.onpointercancel=()=>{drag=false;paint(active?track.position():offset);};
+    translatePlayer = () => {play.textContent=active?(es?'Pausar':'Pause'):rest();paint(active?track.position():offset)};
+    for(const b of box.querySelectorAll('[data-at]')) b.onclick=()=>jump(Number(b.dataset.at));
+    q('.mark').onclick=()=>{
+      const t=drag?Number(pos.value):active?track.position():offset;
+      status.textContent=(es?'Marca guardada aquí · ':'Marked here · ')+time(t)+' · '+voices(t);
+    };
+    paint(0);
+  }
+  window.addEventListener('pagehide',()=>playing?.pause());
+})();
+
+translate();
+</script>
+</html>

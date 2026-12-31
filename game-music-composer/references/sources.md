@@ -1,0 +1,7 @@
+# Sound sources and redistribution
+
+The 26 selected takes in [the manifest](../assets/takes.json) are from [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/), Versilian Studios, Sam Gossner and Simon Dalzell, sample cutting by Elan Hickler / Soundemote. The publisher releases this edition under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Commercial use and editing are permitted. Each row identifies the pinned original WAV, source SHA-256, root, conversion length, bank WAV SHA-256 and license. Converted to mono 32 kHz, onset trimmed with 12 ms lead-in, 4.5 s maximum and 25 ms terminal fade. The three harp fundamentals use roots 35, 48 and 59, one octave below the older metadata. Listen for tuning at region transitions.
+
+The bank contains signed 16-bit mono WAV files with the exact PCM from the selected edits. Keep the source IDs, original hashes, file checksums and order when modifying the bank. A missing or altered file stops the render.
+
+The original instruments and scores use the repository's CC0 terms. All runtime signal processing uses Blood's standard library. Seeded timbres use the [PCG64](https://www.pcg-random.org/) sequence with a four-word [SeedSequence](https://numpy.org/doc/stable/reference/random/bit_generators/generated/numpy.random.SeedSequence.html) and a 256-strip normal sampler. The filter coefficients and random sequences are calibrated against the reference renders. Verify both the instrument license and the recording rights before using new material.

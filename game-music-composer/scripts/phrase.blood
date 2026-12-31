@@ -1,0 +1,54 @@
+namespace music
+
+priv fn midi(token: str) -> i64 fails { Invalid } {
+    if token.len() < 2 { fail Invalid { reason: "Invalid note $token" } }
+    let key: i64 = match token.byte(0) {
+        'C' | 'c' => 0, 'D' | 'd' => 2, 'E' | 'e' => 4, 'F' | 'f' => 5,
+        'G' | 'g' => 7, 'A' | 'a' => 9, 'B' | 'b' => 11,
+        _ => fail Invalid { reason: "Invalid note $token" },
+    }
+    let offset: u64 = 1
+    if token.byte(1) == '#' { key += 1
+        offset += 1 }
+    if token.byte(1) == 'b' { key -= 1
+        offset += 1 }
+    let octave = std.text.parse_i64(token[offset..token.len()]) ?? 99
+    if octave < -1 || octave > 9 { fail Invalid { reason: "Invalid octave $token" } }
+    (octave+1)*12 + key
+}
+
+priv fn pitch_of(c: std.json.Cursor) -> i64 fails { Invalid, std.json.Bad } {
+    if (try c.as_i64()).ok() is .Some(p) { return p }
+    midi(c.as_str()?)?
+}
+
+priv fn phrase(mut s: Score, c: std.json.Cursor) fails { Invalid, std.json.Bad, std.Malformed } {
+    let k = index_of(s.parts,c.field("part")?.as_str()?)?
+    let unit = c.f64_or("unit",0.5)?
+    let shift = c.i64_or("shift",0)?
+    let gate = c.f64_or("gate",0.9)?
+    let level = c.u64_or("vel",80)?
+    let at = (c.field("bar")?.as_f64()? - 1.0) * s.beats + c.f64_or("offset",0.0)?
+    let tokens = c.field("text")?.as_str()?.replace("\n"," ").split(" ")
+    for token in tokens {
+        if token.is_empty() { continue }
+        if token == "|" {
+            let bar = at/s.beats
+            if (bar-bar.round_ties_even()).abs() > 0.0000001 { fail Invalid { reason: "Missed bar line at beat $at" } }
+            continue
+        }
+        let fields = token.split("@")
+        let cell = fields[0].split(":")
+        if fields.len() > 2 || cell.len() > 2 { fail Invalid { reason: "Invalid token $token" } }
+        let count = if cell.len() == 2 { std.json.decode<f64>(cell[1])? } else { 1.0 }
+        let dt = unit * count
+        if dt <= 0.0 { fail Invalid { reason: "Non-positive duration $token" } }
+        if cell[0] != "." {
+            let vel = if fields.len() == 2 { std.text.parse_u64(fields[1]) ?? 0 } else { level }
+            let pitch = if (try std.text.parse_i64(cell[0])).ok() is .Some(p) { p } else { midi(cell[0])? }
+            put(mut s,k,at,pitch+shift,dt*gate,vel,c)?
+        }
+        at += dt
+    }
+    if at > s.beats*s.bars.to_f64()+0.0000001 { fail Invalid { reason: "Line runs beyond the last bar" } }
+}

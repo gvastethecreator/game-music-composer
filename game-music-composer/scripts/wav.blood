@@ -1,0 +1,41 @@
+namespace music
+
+priv fn pcm(x: f32, mut b: std.bytes.Bytes) fails { Invalid } {
+    if !x.is_finite() || x.abs() >= 1.0 { fail Invalid { reason: "Non-finite or clipped PCM" } }
+    let value = (x.to_f64()*2147483648.0).round_ties_even().to_i64() >> 8
+    b.push_u24_le((value & 16777215).to_u32())
+}
+
+priv fn unpack(data: [u8], i: u64) -> f32 {
+    let x = data[i].to_i64()+256*data[i+1].to_i64()+65536*data[i+2].to_i64()
+    (if x >= 8388608 { x-16777216 } else { x }).to_f32()/8388608.0
+}
+
+priv fn save(path: str, mut x: Vec<Stereo>, trim: f32) needs { std.sys.Fs } fails { Invalid, std.sys.IoError } {
+    let len = x.len()*6
+    let b = std.bytes.Bytes.with_capacity(len+44)
+    b.push_str("RIFF")
+    b.push_u32_le((len+36).to_u32())
+    b.push_str("WAVEfmt ")
+    b.push_u32_le(16)
+    b.push_u16_le(1)
+    b.push_u16_le(2)
+    b.push_u32_le(44100)
+    b.push_u32_le(264600)
+    b.push_u16_le(6)
+    b.push_u16_le(24)
+    b.push_str("data")
+    b.push_u32_le(len.to_u32())
+    for sample in x {
+        pcm(sample.l*trim,mut b)?
+        pcm(sample.r*trim,mut b)?
+    }
+    std.sys.Fs.write(path,std.bytes.Bytes.into_vec(move b))?
+    let data = std.sys.Fs.read(path)?
+    if data.len() != 44+len || data[24] != 68 || data[25] != 172 || data[34] != 24 || data[22] != 2 {
+        fail Invalid { reason: "Invalid WAV $path" }
+    }
+    for i in 0..x.len() {
+        x[i] = Stereo { l: unpack(data,44+6*i), r: unpack(data,47+6*i) }
+    }
+}

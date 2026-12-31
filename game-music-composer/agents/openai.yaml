@@ -1,4 +1,0 @@
-interface:
-  display_name: "Game Music Composer"
-  short_description: "Compose, inspect and refine original game music"
-  default_prompt: "Use $game-music-composer to turn a game scene brief into an original loop-ready score, inspect it with Ensemble Atelier, and refine its performance while preserving the written notes. Validate the native catalog, bank map and Type-1 MIDI before delivery."

@@ -1,0 +1,9 @@
+namespace music
+
+test "the room starts on its original stereo noise samples" {
+    let g = noise(721)
+    let table = strips()
+    let expected: [f64; 5] = [1.7584610711416315, 1.4027758304775848, -0.5307346354477191,
+        -0.7460776952758912, -0.2514803349676097]
+    for x in expected { assert (normal(mut g, table) - x).abs() < 0.00000000001 }
+}

@@ -1,0 +1,23 @@
+namespace music
+
+// The two complex pole pairs of a bandpass made from a second-order lowpass.
+priv fn band_section(x: f64, y: f64, sign: f64, scale: f64) -> Filter {
+    let d = (1.0-x)*(1.0-x) + y*y
+    Filter { b0: scale, b1: sign * 2.0 * scale, b2: scale,
+        a1: -2.0 * (1.0 - x*x - y*y) / d, a2: ((1.0+x)*(1.0+x) + y*y) / d }
+}
+
+priv fn band(lo: f64, hi: f64) -> (Filter, Filter) {
+    let l = (PI * lo / 44100.0).tan()
+    let h = (PI * hi / 44100.0).tan()
+    let w = h - l
+    let a = w / 1.4142135623730951
+    let re = -4.0 * l * h
+    let length = (re*re + w*w*w*w).sqrt()
+    let u = ((length + re)/2.0).sqrt()
+    let v = ((length - re)/2.0).sqrt()
+    let b = 1.0 + l*h
+    let scale = w*w / (b*b + 2.0*a*b + w*w)
+    (band_section((-a-u)/2.0, (a+v)/2.0, 1.0, scale),
+     band_section((-a+u)/2.0, (a-v)/2.0, -1.0, 1.0))
+}

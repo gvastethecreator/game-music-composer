@@ -1,0 +1,76 @@
+namespace music
+
+priv fn oscillator(source: str, pitch: i64, vel: u64, p: Patch, n: u64) -> Vec<f64> {
+    let hz = 440.0 * ((pitch.to_f64()-69.0 + p.cents/100.0)/12.0).exp2()
+    let omega = TAU * hz
+    let out = Vec.with_capacity<f64>(n)
+    if source == "veil" {
+        let rng = noise(p.seed + pitch.to_u64()*31)
+        let a = uniform(mut rng) * TAU
+        let b = uniform(mut rng) * TAU
+        let c = uniform(mut rng) * TAU
+        let shift = std.f64.exp2(0.031/12.0)
+        for i in 0..n {
+            let t = i.to_f64()/44100.0
+            let phase = omega*t
+            let motion = (t*0.44+a).sin()
+            let drift = phase*shift + 0.3*(t*0.65+b).sin()
+            let x = 0.53*(phase+0.22*motion).sin() + 0.28*drift.sin()
+            x += (0.065+0.055*motion)*(2.0*phase+0.38*(t*0.9+c).sin()).sin()
+            x += 0.038*(phase*3.007).sin()*(0.5+0.5*(0.79*t+b).sin())
+            out.push(x)
+        }
+    } else if source == "wind" {
+        let rng = noise(p.seed + pitch.to_u64()*137)
+        let grid = strips()
+        let (a,b) = band(hz*0.56, hz*2.1)
+        let level = 0.29 * (44100.0 / (3.08*hz)).sqrt()
+        for i in 0..n {
+            let t = i.to_f64()/44100.0
+            let x = b.tick(a.tick(normal(mut rng, grid))) * level
+            out.push(x * (0.73 + 0.17*(0.49*t+p.seed.to_f64()).sin() + 0.10*(0.93*t).cos()))
+        }
+    } else if source == "drum" || source == "metal" {
+        let rng = noise(p.seed + pitch.to_u64()*137 + vel)
+        let grid = strips()
+        let hp = butter(2300.0, true)
+        let drum = source == "drum"
+        let ratios: [f64; 5] = [1.0,1.47,2.77,4.17,5.94]
+        for i in 0..n {
+            let t = i.to_f64()/44100.0
+            let air = hp.tick(normal(mut rng, grid))
+            if drum {
+                let skin = omega*t + omega*0.018*2.4*(1.0-(-t/0.018).exp())
+                out.push(0.78*skin.sin() + 0.22*(1.581*skin).sin()*(-t/0.12).exp()
+                    + p.grit*air*(-t/0.044).exp())
+            } else {
+                let x = 0.41 * air
+                for r in ratios { x += 0.11*(r*(omega*t)).sin() }
+                out.push(x)
+            }
+        }
+    } else {
+        let cycles: f64 = 0.0
+        let fm = source == "fm"
+        let triangle = source == "triangle"
+        for i in 0..n {
+            let t = i.to_f64()/44100.0
+            let phase = omega*t
+            if p.vibrato != 0.0 {
+                let depth = ((t-p.delay)/0.09).max(0.0).min(1.0)
+                cycles += (p.vibrato*(TAU*5.3*t).sin()*depth/1200.0).exp2()
+                phase = cycles*TAU*hz/44100.0
+            }
+            if fm {
+                let modulator = phase*p.ratio + p.second*(-t/0.058).exp()*(phase*3.0).sin()
+                let depth = p.index*(0.38+0.62*vel.to_f64()/100.0)*(p.hold+(1.0-p.hold)*(-t/p.fall).exp())
+                out.push((phase+depth*modulator.sin()).sin()*0.82)
+            } else if triangle {
+                out.push(2.0/PI*phase.sin().asin())
+            } else {
+                out.push(phase.sin())
+            }
+        }
+    }
+    out
+}

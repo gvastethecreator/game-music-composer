@@ -1,0 +1,68 @@
+namespace music
+
+priv fn ride(points: Vec<(u64,f64)>, frame: u64) -> f64 {
+    if frame <= points[0].0 { return gain(points[0].1) }
+    for i in 1..points.len() {
+        let (b,end) = points[i]
+        if frame <= b {
+            let (a,start) = points[i-1]
+            return gain(start + (end-start)*(frame-a).to_f64()/(b-a).to_f64())
+        }
+    }
+    gain(points[points.len()-1].1)
+}
+
+priv fn mix_layer(s: Score, layer: str, takes: Vec<Take>, ir: Vec<Stereo>, mut moments: Vec<Vec<f64>>)
+    -> Vec<Stereo> fails { Invalid } {
+    let looping = s.mode == "loop"
+    let mix = Vec.filled(s.total, Stereo {})
+    let wet: Vec<Stereo> = []
+    let echo: Vec<Stereo> = []
+    let dry = Vec.filled(s.total, Stereo {})
+    for k in 0..s.parts.len() {
+        let part = s.parts[k]
+        if part.layer != layer { continue }
+        let angle = (part.pan+1.0)*PI/4.0
+        let left = angle.cos().to_f32()
+        let right = angle.sin().to_f32()
+        let g = gain(part.db).to_f32()
+        if part.send != 0.0 && wet.is_empty() { wet = Vec.filled(s.total, Stereo {}) }
+        if part.echo != 0.0 && echo.is_empty() { echo = Vec.filled(s.total, Stereo {}) }
+        for note in part.notes {
+            let mono = synth(takes,part.source,note.pitch,note.vel,note.duration,note.patch)?
+            for j in 0..mono.len() {
+                if !looping && note.start+j >= s.total { break }
+                let i = (note.start+j)%s.total
+                let x = mono[j]*left*g
+                let y = mono[j]*right*g
+                if !part.ride.is_empty() {
+                    let change = ride(part.ride,i)
+                    x = (x.to_f64()*change).to_f32()
+                    y = (y.to_f64()*change).to_f32()
+                }
+                dry[i].l += x
+                dry[i].r += y
+                mix[i].l += x
+                mix[i].r += y
+                if part.send != 0.0 {
+                    wet[i].l += x*part.send.to_f32()
+                    wet[i].r += y*part.send.to_f32()
+                }
+                if part.echo != 0.0 {
+                    echo[i].l += x*part.echo.to_f32()
+                    echo[i].r += y*part.echo.to_f32()
+                }
+            }
+        }
+        let energy = Vec.filled<f64>((s.total+4409)/4410,0.0)
+        for i in 0..s.total {
+            let x = dry[i]
+            energy[i/4410] += (x.l*x.l + x.r*x.r).to_f64()/8820.0
+            dry[i] = Stereo {}
+        }
+        moments[k] = energy
+    }
+    if !wet.is_empty() { reverb(mut mix, wet, ir, looping) }
+    ambience(mut mix,mut echo,s)
+    mix
+}

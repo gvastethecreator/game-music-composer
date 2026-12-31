@@ -1,0 +1,98 @@
+namespace music
+
+@derive(Copy)
+priv struct Stereo { l: f32 = 0.0, r: f32 = 0.0 }
+
+priv fn impulse(seconds: f64) -> Vec<Stereo> {
+    let n = (44100.0*seconds).round_ties_even().to_u64()
+    let rng = noise(721)
+    let grid = strips()
+    let (a,b) = band(190.0,6300.0)
+    let c = a
+    let d = b
+    let left: f64 = 0.0
+    let right: f64 = 0.0
+    let taps = Vec.with_capacity<Complex>(n)
+    for i in 0..n {
+        let envelope = if i < 1278 { 0.0 } else { (-6.91*(i.to_f64()/44100.0)/seconds).exp() }
+        let x = b.tick(a.tick(normal(mut rng,grid)*envelope))
+        let y = d.tick(c.tick(normal(mut rng,grid)*envelope))
+        taps.push(Complex { r: x, i: y })
+        left += x*x
+        right += y*y
+    }
+    let ir = Vec.with_capacity<Stereo>(n)
+    for i in 0..n {
+        let (l,r): (f64,f64) = match i {
+            573 => (0.47,0.17), 838 => (0.12,0.44), 1367 => (-0.29,0.13), 2073 => (0.18,-0.26),
+            _ => (0.0,0.0),
+        }
+        ir.push(Stereo { l: (taps[i].r / left.sqrt()+l).to_f32(), r: (taps[i].i / right.sqrt()+r).to_f32() })
+    }
+    ir
+}
+
+// Overlap-add. A linear cue discards the tail and a loop returns it to frame 0.
+priv fn reverb(mut mix: Vec<Stereo>, wet: Vec<Stereo>, ir: Vec<Stereo>, looping: bool) {
+    let p = plan(ir.len()*3)
+    let step = p.n-ir.len()+1
+    let block = Vec.filled(p.n, Complex {})
+    let kernel = Vec.filled(p.n, Complex {})
+    for channel in 0..2 {
+        for j in 0..p.n {
+            kernel[j] = Complex { r: if j >= ir.len() { 0.0 } else if channel == 0 { ir[j].l.to_f64() } else { ir[j].r.to_f64() } }
+        }
+        fft(p,mut kernel,false)
+        let start: u64 = 0
+        while start < mix.len() {
+            let count = if start+step < mix.len() { step } else { mix.len()-start }
+            for j in 0..count {
+                let sample = wet[start+j]
+                block[j] = Complex { r: if channel == 0 { sample.l.to_f64() } else { sample.r.to_f64() } }
+            }
+            for j in count..p.n { block[j] = Complex {} }
+            fft(p,mut block,false)
+            for j in 0..p.n { block[j] = product(block[j], kernel[j]) }
+            fft(p,mut block,true)
+            for j in 0..(count+ir.len()-1) {
+                if !looping && start+j >= mix.len() { break }
+                let k = (start+j) % mix.len()
+                if channel == 0 { mix[k].l += block[j].r.to_f32() } else { mix[k].r += block[j].r.to_f32() }
+            }
+            start += count
+        }
+    }
+}
+
+priv fn ambience(mut mix: Vec<Stereo>, mut send: Vec<Stereo>, s: Score) {
+    let n = mix.len()
+    let looping = s.mode == "loop"
+    let pre = if looping { SR/2 } else { 0 }
+    if !send.is_empty() {
+        let (a,b) = band(220.0,5400.0)
+        let c = a
+        let d = b
+        for i in 0..(n+pre) {
+            let k = (n + i%n - pre%n)%n
+            let y = Stereo { l: b.tick(a.tick(send[k].l.to_f64())).to_f32(), r: d.tick(c.tick(send[k].r.to_f64())).to_f32() }
+            if i >= pre { send[k] = y }
+        }
+        let amounts: [f32; 3] = [1.0,0.48,0.22]
+        for j in 0..3 {
+            let delay = frames(0.75*(j+1).to_f64(),s.bpm)
+            for i in 0..n {
+                if !looping && i+delay >= n { break }
+                let k = (i+delay)%n
+                mix[k].l += amounts[j]*(if j == 1 { send[i].l } else { send[i].r })
+                mix[k].r += amounts[j]*(if j == 1 { send[i].r } else { send[i].l })
+            }
+        }
+    }
+    let l = butter(27.0,true)
+    let r = l
+    for i in 0..(n+pre) {
+        let k = (n+i%n-pre%n)%n
+        let x = Stereo { l: l.tick(mix[k].l.to_f64()).to_f32(), r: r.tick(mix[k].r.to_f64()).to_f32() }
+        if i >= pre { mix[k] = x }
+    }
+}

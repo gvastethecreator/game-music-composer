@@ -1,0 +1,157 @@
+namespace music
+
+priv fn db(x: f64) -> f64 { 20.0*x.abs().max(0.0000000001).log10() }
+priv fn milli(x: f64) -> f64 { (x*1000.0).round_ties_even()/1000.0 }
+priv fn quantile(x: Vec<f64>, fraction: f64) -> f64 {
+    let at = fraction*(x.len()-1).to_f64()
+    let i = at.to_u64()
+    if i+1 == x.len() { return x[i] }
+    x[i] + (at-i.to_f64())*(x[i+1]-x[i])
+}
+
+// Kaiser beta 5, 10 zero crossings per side. Shared by 4x peak and the 2x APU.
+priv fn bessel(x: f64) -> f64 {
+    let term: f64 = 1.0
+    let sum: f64 = 1.0
+    for i in 1..20 {
+        let y = x/(2.0*i.to_f64())
+        term *= y*y
+        sum += term
+    }
+    sum
+}
+
+priv fn sinc(factor: u64) -> Vec<f32> {
+    let weights: Vec<f64> = []
+    let sum: f64 = 0.0
+    for i in 0..=(20*factor) {
+        let x = i.to_f64()/factor.to_f64()-10.0
+        let w = bessel(5.0*(1.0-x*x/100.0).sqrt())
+        let h = if x == 0.0 { w } else { w*(PI*x).sin()/(PI*x) }
+        weights.push(h)
+        sum += h
+    }
+    let result: Vec<f32> = []
+    for w in weights { result.push((factor.to_f64()*w/sum).to_f32()) }
+    result
+}
+
+priv fn true_peak(x: Vec<Stereo>, looping: bool) -> f64 {
+    let h = sinc(4)
+    let peak: f32 = 0.0
+    let edge = Vec.filled(42, Stereo {})
+    for j in 0..21 {
+        if looping || j >= 10 { edge[j] = x[(x.len()+j-10)%x.len()] }
+        if looping || j < 10 { edge[j+21] = x[(x.len()+j-10)%x.len()] }
+    }
+    for i in 0..x.len() {
+        peak = peak.max(x[i].l.abs()*h[40]).max(x[i].r.abs()*h[40])
+        let a = Stereo {}
+        let b = Stereo {}
+        let c = Stereo {}
+        for j in 0..20 {
+            let z = if i+j < 9 { edge[i+j+1] } else if i+j >= x.len()+9 { edge[i+j+22-x.len()] } else { x[i+j-9] }
+            let k = (19-j)*4
+            a.l += z.l*h[k+1]
+            a.r += z.r*h[k+1]
+            b.l += z.l*h[k+2]
+            b.r += z.r*h[k+2]
+            c.l += z.l*h[k+3]
+            c.r += z.r*h[k+3]
+        }
+        peak = peak.max(a.l.abs()).max(a.r.abs()).max(b.l.abs()).max(b.r.abs()).max(c.l.abs()).max(c.r.abs())
+    }
+    peak.to_f64()
+}
+
+@derive(Copy)
+priv struct Levels { lufs: f64, hot: f64, at: u64, peak4: f64 }
+
+priv fn levels(x: Vec<Stereo>, looping: bool) -> Levels fails { Invalid } {
+    let (a,b) = weighting(false)
+    let c = a
+    let d = b
+    let blocks = Vec.filled<f64>((x.len()+4409)/4410,0.0)
+    for i in 0..x.len() {
+        let l = b.tick(a.tick(x[i].l.to_f64()).to_f32().to_f64()).to_f32()
+        let r = d.tick(c.tick(x[i].r.to_f64()).to_f32().to_f64()).to_f32()
+        blocks[i/4410] += (l*l+r*r).to_f64()
+    }
+    let n = (x.len().to_f64()/4410.0-4.0).round_ties_even().to_u64()+1
+    let windows = Vec.with_capacity<f64>(n)
+    let hot: f64 = 0.0
+    let at: u64 = 0
+    for i in 0..n {
+        let average = (blocks[i]+blocks[i+1]+blocks[i+2]+blocks[i+3])/17640.0
+        if average > hot {
+            at = i
+            hot = average
+        }
+        windows.push(average)
+    }
+    let gate = gain((-70.0+0.691)*2.0)
+    let average: f64 = 0.0
+    for pass in 0..2 {
+        let sum: f64 = 0.0
+        let count: u64 = 0
+        for power in windows {
+            if power > gate || (pass == 0 && power == gate) {
+                sum += power
+                count += 1
+            }
+        }
+        if count == 0 || !sum.is_finite() { fail Invalid { reason: "Silent or invalid audio" } }
+        average = sum/count.to_f64()
+        gate = gate.max(average/10.0)
+    }
+    Levels { lufs: -0.691 + 10.0*average.log10(), hot: -0.691 + 10.0*hot.log10(),
+        at, peak4: db(true_peak(x,looping)) }
+}
+
+// Welch spectrum, 50% overlap and mean removal. Weight each ten-second block by length.
+priv fn spectrum(x: Vec<Stereo>) -> Vec<f64> {
+    let p = plan(8192)
+    let window = Vec.with_capacity<f64>(8192)
+    let band_index = Vec.with_capacity<u64>(4097)
+    let edges: [f64;5] = [40.0,140.0,500.0,2000.0,6000.0]
+    for k in 0..8192 {
+        window.push(0.5-0.5*(TAU*k.to_f64()/8192.0).cos())
+        if k <= 4096 {
+            let band: u64 = 0
+            for edge in edges { if k.to_f64()*44100.0/8192.0 >= edge { band += 1 } }
+            band_index.push(band)
+        }
+    }
+    let power = Vec.filled<f64>(6,0.0)
+    let data = Vec.filled(8192,Complex {})
+    let base: u64 = 0
+    while base+8192 <= x.len() {
+        let count = if base+441000 > x.len() { x.len()-base } else { 441000 }
+        let weight = count.to_f64()/((count-8192)/4096+1).to_f64()
+        let j = base
+        while j+8192 <= base+count {
+            let l: f64 = 0.0
+            let r: f64 = 0.0
+            for i in 0..8192 {
+                l += x[j+i].l.to_f64()
+                r += x[j+i].r.to_f64()
+            }
+            for i in 0..8192 {
+                data[i] = Complex { r: (x[j+i].l.to_f64()-l/8192.0)*window[i],
+                    i: (x[j+i].r.to_f64()-r/8192.0)*window[i] }
+            }
+            fft(p,mut data,false)
+            for i in 0..8192 {
+                let bin = if i > 4096 { 8192-i } else { i }
+                let v = data[i]
+                power[band_index[bin]] += (v.r*v.r + v.i*v.i)*weight
+            }
+            j += 4096
+        }
+        base += count
+    }
+    let sum: f64 = 0.0
+    for v in power { sum += v }
+    for v in mut power { v = milli(100.0*v/sum.max(0.00000000000001)) }
+    power
+}

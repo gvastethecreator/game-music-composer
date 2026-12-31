@@ -1,5 +1,7 @@
-# Composer Director notes
+# Composer Director
 
-Operator audit, backlog, and round notes are not part of the public docs tree.
+Open [the standalone lab](../../labs/composer-director/index.html) to explore its themes and states. Run `node --test tests/test_director.cjs` from the repository root to check the sketches.
 
-Current studio status is in the [root README](../../README.md) and the [playground guide](../playground.md).
+The [probe cases](probe-cases.json) describe the earlier Neo-SPC composition harness. To inspect an existing project from that generation, pass its matching archived skill directory to `tools/composition_probe.py` with `--skill`.
+
+For new music use the [Blood score guide](../../game-music-composer/references/score.md).

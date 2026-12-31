@@ -1,0 +1,60 @@
+namespace music
+
+@derive(Copy)
+priv struct Complex { r: f64 = 0.0, i: f64 = 0.0 }
+priv struct Plan { n: u64, phases: Vec<Complex>, reverse: Vec<u64> }
+
+priv fn plan(size: u64) -> Plan {
+    let n: u64 = 1
+    let bits: u64 = 0
+    while n < size {
+        n *= 2
+        bits += 1
+    }
+    let phases = Vec.with_capacity<Complex>(n/2)
+    let reverse = Vec.with_capacity<u64>(n)
+    for k in 0..n {
+        reverse.push(k.reverse_bits() >> (64-bits))
+        if k < n/2 {
+            let angle = -TAU * k.to_f64() / n.to_f64()
+            phases.push(Complex { r: angle.cos(), i: angle.sin() })
+        }
+    }
+    Plan { n, phases, reverse }
+}
+
+priv fn product(a: Complex, b: Complex) -> Complex {
+    Complex { r: a.r*b.r - a.i*b.i, i: a.r*b.i + a.i*b.r }
+}
+
+priv fn fft(p: Plan, mut x: Vec<Complex>, inverse: bool) {
+    for i in 0..p.n {
+        let j = p.reverse[i]
+        if i < j { x.swap(i,j) }
+    }
+    let half: u64 = 1
+    while half < p.n {
+        let step = p.n / (2*half)
+        let start: u64 = 0
+        while start < p.n {
+            for k in 0..half {
+                let w = p.phases[k*step]
+                if inverse { w.i = -w.i }
+                let i = start+k
+                let u = x[i]
+                let v = product(x[i+half],w)
+                x[i] = Complex { r: u.r+v.r, i: u.i+v.i }
+                x[i+half] = Complex { r: u.r-v.r, i: u.i-v.i }
+            }
+            start += 2*half
+        }
+        half *= 2
+    }
+    if inverse {
+        let scale = 1.0/p.n.to_f64()
+        for y in mut x {
+            y.r *= scale
+            y.i *= scale
+        }
+    }
+}

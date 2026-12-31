@@ -1,0 +1,104 @@
+namespace music
+
+// Keep each score seed reproducible. Four-word SeedSequence followed by PCG64
+// XSL-RR and a 256-strip normal distribution, as in the original performances.
+@derive(Copy)
+pub struct Noise { hi: u64, lo: u64, dh: u64, dl: u64 }
+
+@overflow(wrap)
+priv fn scramble(word: u32, mut salt: u32, multiplier: u32) -> u32 {
+    let x = word ^ salt
+    salt *= multiplier
+    x *= salt
+    x ^ (x >> 16)
+}
+
+@overflow(wrap)
+priv fn advance(mut g: Noise) {
+    let a: u64 = 0x4385df649fccf645
+    let b: u64 = 0x2360ed051fc65da4
+    let product = g.lo * a
+    let low = product + g.dl
+    g.hi = g.hi*a + g.lo*b + std.u64.mul_hi(g.lo, a) + g.dh + (if low < product { 1 } else { 0 })
+    g.lo = low
+}
+
+@overflow(wrap)
+priv fn noise(seed: u64) -> Noise {
+    let state: [u32; 4] = [(seed & 0xffffffff).to_u32(), (seed >> 32).to_u32(), 0, 0]
+    let salt: u32 = 0x43b0d7e5
+    for i in 0..4 {
+        state[i] = scramble(state[i], mut salt, 0x931e8875)
+    }
+    for i in 0..4 {
+        for j in 0..4 {
+            if i == j { continue }
+            let mix = scramble(state[i], mut salt, 0x931e8875)
+            let v: u32 = state[j] * 0xca01f9dd - mix * 0x4973f715
+            state[j] = v ^ (v >> 16)
+        }
+    }
+    salt = 0x8b51f9dd
+    let words: [u64; 4] = [0,0,0,0]
+    for i in 0..4 {
+        let l = scramble(state[(2*i)%4], mut salt, 0x58f38ded)
+        let h = scramble(state[(2*i+1)%4], mut salt, 0x58f38ded)
+        words[i] = l.to_u64() | (h.to_u64() << 32)
+    }
+    let dh = (words[2] << 1) | (words[3] >> 63)
+    let dl = (words[3] << 1) | 1
+    let lo = dl + words[1]
+    let g = Noise { hi: dh + words[0] + (if lo < dl { 1 } else { 0 }), lo, dh, dl }
+    advance(mut g)
+    g
+}
+
+priv fn bits(mut g: Noise) -> u64 {
+    advance(mut g)
+    (g.hi ^ g.lo).rotate_right(g.hi >> 58)
+}
+
+priv fn uniform(mut g: Noise) -> f64 {
+    (bits(mut g) >> 11).to_f64() / 9007199254740992.0
+}
+
+@derive(Copy)
+priv struct Strip { width: f64, height: f64, limit: u64 }
+priv const EDGE: f64 = 3.6541528853610088
+
+priv fn strips() -> Vec<Strip> {
+    let area: f64 = 0.004928673233974655
+    let span = EDGE
+    let top = (-0.5 * span * span).exp()
+    let grid = Vec.filled(256, Strip { width: 0.0, height: 1.0, limit: 0 })
+    let scale: f64 = 4503599627370496.0
+    grid[0] = Strip { width: area / top / scale, height: 1.0,
+        limit: (span * top / area * scale).to_u64() }
+    for i in 1..256 {
+        let next = if i == 255 { 0.0 } else { (-2.0 * (top + area / span).ln()).sqrt() }
+        grid[256-i] = Strip { width: span / scale, height: top, limit: (next / span * scale).to_u64() }
+        span = next
+        top = (-0.5 * span * span).exp()
+    }
+    grid
+}
+
+priv fn normal(mut g: Noise, grid: Vec<Strip>) -> f64 {
+    loop {
+        let word = bits(mut g)
+        let k = word & 255
+        let magnitude = (word >> 9) & 0xfffffffffffff
+        let x = magnitude.to_f64() * grid[k].width * (if (word & 256) == 0 { 1.0 } else { -1.0 })
+        if magnitude < grid[k].limit { return x }
+        if k == 0 {
+            loop {
+                let tail = -(-uniform(mut g)).log1p() / EDGE
+                if -2.0 * (-uniform(mut g)).log1p() > tail*tail {
+                    return if (magnitude & 256) == 0 { EDGE + tail } else { -EDGE - tail }
+                }
+            }
+        }
+        let h = grid[k].height
+        if h + (grid[k-1].height - h) * uniform(mut g) < (-0.5 * x * x).exp() { return x }
+    }
+}

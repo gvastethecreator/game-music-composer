@@ -1,0 +1,10 @@
+# Strict NES-style track
+
+Use `"nes": true, "mode": "loop"`. Two mono pulses `p1`, `p2`, one fixed-level `tri`, one long-mode `noise`. DPCM is deliberately unused. Leave db, pan, voices, room send and echo at defaults. Never stack a harmony on the same pulse. Use the second voice to answer a rest, echo a fragment at lower volume a few ticks later or imply a triad by cycling pitches. Save space for gameplay sound channels if requested.
+
+- `"call":{"source":"p1","patch":{"duty":0.25,"change":[3,0.5],"vib":21,"wait":10,"drop":0.22}}` changes duty after 3 ticks. Allowed widths 1/8, 1/4, 1/2, 3/4. Vibrato depth in cents begins after 10 ticks. Use `"arp":[0,3,7]` to cycle semitones each tick. Recheck every chord inversion, particularly a raised leading tone.
+- `{"part":"bass","beat":0,"pitch":"D2","length":0.46,"patch":{"kick":true}}` spends the first three ticks on a downward percussion gesture. Those ticks replace bass. Velocity cannot make the triangle softer. Change its rhythm or leave it out.
+- `{"part":"kit","beat":1,"pitch":5,"length":0.26,"vel":96,"patch":{"sweep":2,"drop":2}}` starts noise at index 5. Indices 0–15 run from bright to low. Sweep changes index on the first three ticks. Pulse and noise velocities map to 0–15. Drop is volume steps lost per tick.
+- Choose a tempo that fits a 60 Hz control grid. A note shorter than a tick may vanish and is rejected. NTSC timer checks apply after ornaments, and a second overlap check runs on the quantized grid.
+
+The renderer writes a looping register stream in `loop.vgm` and a dual-mono WAV modeled from the same schedule. The strict claim covers channels, legal timer values, duties, gates and 4-bit levels. The offline model approximates phase, gating, mixing, filtering and clock timing. It is not a cycle-accurate emulator or proof of playback on a console. If a request exceeds the profile, name it chip-inspired and use free instruments. References include [NESdev APU](https://www.nesdev.org/wiki/APU), [pulse](https://www.nesdev.org/wiki/APU_Pulse), [noise](https://www.nesdev.org/wiki/APU_Noise) and the [VGM format](https://vgmrips.net/wiki/VGM_Specification).
